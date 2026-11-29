@@ -4,13 +4,12 @@ Landing page pessoal construída com **C#** e **ASP.NET Core Razor Pages (.NET 1
 
 ## Estrutura do projeto
 
-- `Models/PortfolioData.cs` — conteúdo da página (bio, atuação, stack e formação) centralizado em `record`s fortemente tipados.
-- `Models/ContactFormInput.cs` — modelo e validações (`DataAnnotations`) do formulário de contato.
-- `Services/ContactMessageStore.cs` — persistência local das mensagens recebidas em `App_Data/contact-messages.jsonl`.
-- `Pages/Index.cshtml` & `Pages/Index.cshtml.cs` — página única com navegação por seções e `OnPostAsync` (PRG + antiforgery).
-- `Pages/Shared/_Layout.cshtml` — layout minimalista com suporte a tema claro/escuro.
-- `wwwroot/css/site.css` & `wwwroot/js/site.js` — estilos modernos em CSS puro e interações leves.
-- `wwwroot/images/enzo-bege.jpg` — foto de perfil otimizada para web.
+- `Models/PortfolioData.cs` — conteúdo da página (bio, atuação, projetos, stack e formação) centralizado em `record`s tipados.
+- `Models/ContactFormInput.cs` & `Models/EmailSettings.cs` — validação do formulário (`DataAnnotations`) e configuração SMTP.
+- `Services/SmtpContactEmailSender.cs` — envio real de e-mails via SMTP (`STARTTLS`) com `Reply-To` do visitante e backup em `App_Data/contact-messages.jsonl`.
+- `Pages/Index.cshtml` & `Pages/Index.cshtml.cs` — página única por etapas com `OnPostAsync` (PRG + antiforgery).
+- `Pages/Shared/_Layout.cshtml` — layout minimalista com barra lateral esquerda no mobile e alternância de tema claro/escuro.
+- `wwwroot/css/site.css` & `wwwroot/js/site.js` — CSS puro, scroll por etapas no desktop e drawer lateral no celular.
 
 ## Como executar
 
@@ -18,9 +17,28 @@ Landing page pessoal construída com **C#** e **ASP.NET Core Razor Pages (.NET 1
 dotnet run
 ```
 
-Depois acesse `http://localhost:5080`.
+Acesse `http://localhost:5080`.
 
-## Como personalizar
+## Configurar envio real de e-mail (Gmail SMTP)
 
-- **Textos, habilidades, experiência ou foto**: edite `Models/PortfolioData.cs`.
-- **Cores e tipografia**: edite as variáveis CSS em `:root` e `[data-theme="dark"]` no topo de `wwwroot/css/site.css`.
+Para receber as mensagens do formulário direto na sua caixa de entrada (`enzoedu445@gmail.com`) sem salvar senha no repositório:
+
+1. Na sua Conta Google, ative a **Verificação em duas etapas** e gere uma **Senha de app** (16 caracteres).
+2. Em desenvolvimento local, configure via `dotnet user-secrets`:
+
+```bash
+dotnet user-secrets init
+dotnet user-secrets set "Email:SmtpUser" "enzoedu445@gmail.com"
+dotnet user-secrets set "Email:SmtpPassword" "sua-senha-de-app-de-16-caracteres"
+```
+
+3. Em produção (Docker / VPS / servidor), defina as variáveis de ambiente:
+
+```bash
+Email__SmtpHost=smtp.gmail.com
+Email__SmtpPort=587
+Email__SmtpUser=enzoedu445@gmail.com
+Email__SmtpPassword=sua-senha-de-app-de-16-caracteres
+Email__FromEmail=enzoedu445@gmail.com
+Email__ToEmail=enzoedu445@gmail.com
+```

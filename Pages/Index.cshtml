@@ -4,7 +4,7 @@
     var p = Model.Profile;
 }
 
-<section class="hero section-border">
+<section id="topo" class="hero section-border step-section">
     <div class="container hero-grid">
         <div class="hero-content">
             <p class="eyebrow">
@@ -20,8 +20,8 @@
             <p class="hero-sub">@p.Subheadline</p>
 
             <div class="hero-actions">
-                <a class="btn btn-primary" href="#contato">
-                    Entrar em contato
+                <a class="btn btn-primary" href="#projetos">
+                    Ver projetos
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M5 12h14m-7-7 7 7-7 7"></path>
                     </svg>
@@ -72,7 +72,7 @@
     </div>
 </section>
 
-<section id="sobre" class="section section-border">
+<section id="sobre" class="section section-border step-section">
     <div class="container split-layout">
         <div class="section-heading">
             <span class="section-label">01 / Sobre</span>
@@ -88,7 +88,7 @@
     </div>
 </section>
 
-<section id="atuacao" class="section section-border">
+<section id="atuacao" class="section section-border step-section">
     <div class="container">
         <div class="section-header-row">
             <div class="section-heading">
@@ -114,10 +114,69 @@
     </div>
 </section>
 
-<section id="stack" class="section section-border">
+<section id="projetos" class="section section-border step-section">
+    <div class="container">
+        <div class="section-header-row">
+            <div class="section-heading">
+                <span class="section-label">03 / Projetos</span>
+                <h2>Aplicações publicadas em produção.</h2>
+            </div>
+            <p class="section-subtitle">
+                Sistemas completos desenvolvidos em .NET 10 e PostgreSQL, no ar em domínio próprio.
+            </p>
+        </div>
+
+        <div class="cards-grid cards-grid-2">
+            @foreach (var project in p.Projects)
+            {
+                <article class="card project-card">
+                    <div class="project-top">
+                        <span class="project-meta">@project.Index · @project.Category</span>
+                        <span class="pill pill-live">
+                            <span class="live-dot" aria-hidden="true"></span>
+                            Online
+                        </span>
+                    </div>
+
+                    <div class="project-title-row">
+                        <h3>@project.Title</h3>
+                        <a class="project-domain" href="@project.LiveUrl" target="_blank" rel="noopener noreferrer">
+                            @project.DisplayUrl <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    </div>
+
+                    <p class="project-desc">@project.Description</p>
+
+                    <ul class="project-highlights">
+                        @foreach (var highlight in project.Highlights)
+                        {
+                            <li>@highlight</li>
+                        }
+                    </ul>
+
+                    <div class="project-footer">
+                        <ul class="tag-list">
+                            @foreach (var tech in project.Stack)
+                            {
+                                <li>@tech</li>
+                            }
+                        </ul>
+
+                        <a class="btn btn-sm btn-ghost project-cta" href="@project.LiveUrl" target="_blank" rel="noopener noreferrer">
+                            Abrir aplicação
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section id="stack" class="section section-border step-section">
     <div class="container">
         <div class="section-heading section-heading-wide">
-            <span class="section-label">03 / Tecnologias</span>
+            <span class="section-label">04 / Tecnologias</span>
             <h2>Stack que utilizo no dia a dia.</h2>
         </div>
 
@@ -139,10 +198,10 @@
     </div>
 </section>
 
-<section id="formacao" class="section section-border">
+<section id="formacao" class="section section-border step-section">
     <div class="container split-layout">
         <div class="section-heading">
-            <span class="section-label">04 / Formação</span>
+            <span class="section-label">05 / Formação</span>
             <h2>Base técnica e acadêmica.</h2>
         </div>
 
@@ -162,10 +221,10 @@
     </div>
 </section>
 
-<section id="contato" class="section">
+<section id="contato" class="section step-section">
     <div class="container contact-grid">
         <div class="contact-info">
-            <span class="section-label">05 / Contato</span>
+            <span class="section-label">06 / Contato</span>
             <h2>Vamos conversar.</h2>
             <p class="contact-intro">
                 Aberto a trocas técnicas, networking e novas conversas sobre desenvolvimento web, C#/.NET e engenharia de software.
@@ -203,7 +262,7 @@
         <div class="contact-form-card" data-has-errors="@(!ViewData.ModelState.IsValid ? "true" : "false")">
             @if (!string.IsNullOrWhiteSpace(Model.ContactFeedback))
             {
-                <div class="alert alert-success" role="status">
+                <div class="alert @(Model.ContactEmailSent ? "alert-success" : "alert-warning")" role="status">
                     @Model.ContactFeedback
                 </div>
             }

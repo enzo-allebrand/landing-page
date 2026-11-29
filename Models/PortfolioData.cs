@@ -17,6 +17,7 @@ public sealed record ProfileInfo(
     string PhotoAlt,
     IReadOnlyList<string> BioParagraphs,
     IReadOnlyList<FocusArea> CurrentFocusAreas,
+    IReadOnlyList<ProjectItem> Projects,
     IReadOnlyList<SkillGroup> SkillGroups,
     IReadOnlyList<EducationItem> Education
 );
@@ -25,6 +26,17 @@ public sealed record FocusArea(
     string Index,
     string Title,
     string Description
+);
+
+public sealed record ProjectItem(
+    string Index,
+    string Category,
+    string Title,
+    string Description,
+    IReadOnlyList<string> Highlights,
+    IReadOnlyList<string> Stack,
+    string LiveUrl,
+    string DisplayUrl
 );
 
 public sealed record SkillGroup(
@@ -78,6 +90,39 @@ public static class PortfolioContent
                 "03",
                 "Portal do Servidor",
                 "Melhorias de interface e experiência de uso para conectar servidores públicos às suas informações de forma simples, rápida e segura."
+            )
+        ],
+        Projects:
+        [
+            new(
+                Index: "01",
+                Category: "Acervo Técnico · Políticas Públicas",
+                Title: "Observatório CREPOP",
+                Description: "Portal web em Clean Architecture para consulta qualificada às Referências Técnicas em Psicologia (CREPOP/CFP), com busca textual avançada, rastreabilidade de legislação e proteção ao sigilo profissional.",
+                Highlights:
+                [
+                    "Busca full-text em PostgreSQL com índices GIN, to_tsvector e destaque de trechos (ts_headline)",
+                    "Row Level Security (RLS), triggers de auditoria, versionamento atômico de PDFs e guardrails LGPD no banco",
+                    "Deploy containerizado com Docker, manifestos Kubernetes e suíte de testes em xUnit + Moq"
+                ],
+                Stack: [".NET 10", "Razor Pages", "Dapper", "PostgreSQL", "RLS & Triggers", "PdfPig", "Docker"],
+                LiveUrl: "https://psico.enzoallebrand.dev.br/",
+                DisplayUrl: "psico.enzoallebrand.dev.br"
+            ),
+            new(
+                Index: "02",
+                Category: "Web API & Gestão · Agendamento",
+                Title: "BarberShop",
+                Description: "Plataforma completa de agendamento e gestão para barbearias em arquitetura em camadas, unindo API REST segura, painel web responsivo, agendamento recorrente automatizado e controle de concorrência.",
+                Highlights:
+                [
+                    "Prevenção a duplo agendamento via transações e PostgreSQL Advisory Locks (pg_advisory_xact_lock)",
+                    "Autenticação JWT Bearer, hash PBKDF2-HMAC-SHA256, rate limiting nativo e worker semanal para horários fixos",
+                    "Painel administrativo com dashboard em ApexCharts e testes unitários de negócio e segurança em xUnit + Moq"
+                ],
+                Stack: [".NET 10", "ASP.NET Core API", "Razor Pages", "EF Core", "PostgreSQL", "JWT", "Docker"],
+                LiveUrl: "https://barbershop.enzoallebrand.dev.br/",
+                DisplayUrl: "barbershop.enzoallebrand.dev.br"
             )
         ],
         SkillGroups:

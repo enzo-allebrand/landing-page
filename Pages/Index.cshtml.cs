@@ -7,13 +7,11 @@ namespace EnzoAllebrand.Pages;
 
 public sealed class IndexModel : PageModel
 {
-    private readonly IContactMessageStore _messageStore;
-    private readonly ILogger<IndexModel> _logger;
+    private readonly IContactEmailSender _emailSender;
 
-    public IndexModel(IContactMessageStore messageStore, ILogger<IndexModel> logger)
+    public IndexModel(IContactEmailSender emailSender)
     {
-        _messageStore = messageStore;
-        _logger = logger;
+        _emailSender = emailSender;
     }
 
     public ProfileInfo Profile => PortfolioContent.Default;
@@ -23,6 +21,9 @@ public sealed class IndexModel : PageModel
 
     [TempData]
     public string? ContactFeedback { get; set; }
+
+    [TempData]
+    public bool ContactEmailSent { get; set; }
 
     public void OnGet()
     {
@@ -35,10 +36,10 @@ public sealed class IndexModel : PageModel
             return Page();
         }
 
-        await _messageStore.SaveAsync(Contact, cancellationToken);
-        _logger.LogInformation("Nova mensagem de contato recebida de {SenderName} ({SenderEmail}).", Contact.Name, Contact.Email);
+        var result = await _emailSender.SendAsync(Contact, cancellationToken);
+        ContactFeedback = result.FeedbackMessage;
+        ContactEmailSent = result.EmailSent;
 
-        ContactFeedback = "Mensagem registrada com sucesso. Obrigado pelo contato — responderei o quanto antes.";
         return RedirectToPage("/Index", pageHandler: null, routeValues: null, fragment: "contato");
     }
 }
