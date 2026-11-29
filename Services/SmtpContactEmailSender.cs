@@ -47,11 +47,13 @@ public sealed class SmtpContactEmailSender : IContactEmailSender
         }
 
         var fromAddress = string.IsNullOrWhiteSpace(_settings.FromEmail) ? _settings.SmtpUser : _settings.FromEmail;
+        var safeName = SanitizeHeaderValue(input.Name);
+        var safeEmail = SanitizeHeaderValue(input.Email);
 
         using var mail = new MailMessage
         {
             From = new MailAddress(fromAddress, _settings.FromName, Encoding.UTF8),
-            Subject = $"[Landing Page] Nova mensagem de {input.Name.Trim()}",
+            Subject = $"[Landing Page] Nova mensagem de {safeName}",
             SubjectEncoding = Encoding.UTF8,
             BodyEncoding = Encoding.UTF8,
             IsBodyHtml = false,
@@ -59,7 +61,7 @@ public sealed class SmtpContactEmailSender : IContactEmailSender
         };
 
         mail.To.Add(new MailAddress(_settings.ToEmail));
-        mail.ReplyToList.Add(new MailAddress(input.Email.Trim(), input.Name.Trim(), Encoding.UTF8));
+        mail.ReplyToList.Add(new MailAddress(safeEmail, safeName, Encoding.UTF8));
 
         using var client = new SmtpClient(_settings.SmtpHost, _settings.SmtpPort)
         {
@@ -92,6 +94,9 @@ public sealed class SmtpContactEmailSender : IContactEmailSender
             );
         }
     }
+
+    private static string SanitizeHeaderValue(string value) =>
+        value.Replace("\r", string.Empty).Replace("\n", string.Empty).Trim();
 
     private static string BuildBody(ContactFormInput input)
     {

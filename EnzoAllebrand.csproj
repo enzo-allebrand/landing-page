@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>EnzoAllebrand</RootNamespace>
     <AssemblyName>EnzoAllebrand</AssemblyName>
+    <UserSecretsId>20e9a45b-798b-4c9b-9ef5-5d64444f75c6</UserSecretsId>
   </PropertyGroup>
 
 </Project>

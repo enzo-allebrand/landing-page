@@ -19,6 +19,10 @@ public sealed class ContactFormInput
     [StringLength(2000, MinimumLength = 10, ErrorMessage = "A mensagem deve ter entre 10 e 2000 caracteres.")]
     [Display(Name = "Mensagem")]
     public string Message { get; set; } = string.Empty;
+
+    // Campo honeypot invisível para humanos; bots costumam preencher automaticamente.
+    [StringLength(200)]
+    public string? Website { get; set; }
 }
 
 public sealed record StoredContactMessage(

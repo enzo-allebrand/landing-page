@@ -259,8 +259,14 @@
             </div>
         </div>
 
-        <div class="contact-form-card" data-has-errors="@(!ViewData.ModelState.IsValid ? "true" : "false")">
-            @if (!string.IsNullOrWhiteSpace(Model.ContactFeedback))
+        <div class="contact-form-card" data-has-errors="@(Model.HasFormErrors ? "true" : "false")">
+            @if (!string.IsNullOrWhiteSpace(Model.RateLimitMessage))
+            {
+                <div class="alert alert-warning" role="alert">
+                    @Model.RateLimitMessage
+                </div>
+            }
+            else if (!string.IsNullOrWhiteSpace(Model.ContactFeedback))
             {
                 <div class="alert @(Model.ContactEmailSent ? "alert-success" : "alert-warning")" role="status">
                     @Model.ContactFeedback
@@ -268,6 +274,11 @@
             }
 
             <form method="post" novalidate class="contact-form">
+                <div class="hp-field" aria-hidden="true">
+                    <label asp-for="Contact.Website">Website</label>
+                    <input asp-for="Contact.Website" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+
                 <div class="field">
                     <label asp-for="Contact.Name"></label>
                     <input asp-for="Contact.Name" autocomplete="name" placeholder="Seu nome" />
