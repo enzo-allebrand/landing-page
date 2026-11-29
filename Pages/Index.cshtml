@@ -1,0 +1,237 @@
+@page
+@model IndexModel
+@{
+    var p = Model.Profile;
+}
+
+<section class="hero section-border">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <p class="eyebrow">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>@p.Location · @p.Company</span>
+            </p>
+
+            <h1 class="hero-title">
+                @p.Name<span class="title-muted">.</span>
+            </h1>
+
+            <p class="hero-lead">@p.Headline</p>
+            <p class="hero-sub">@p.Subheadline</p>
+
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#contato">
+                    Entrar em contato
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-7-7 7 7-7 7"></path>
+                    </svg>
+                </a>
+
+                <a class="btn btn-ghost" href="@p.LinkedInUrl" target="_blank" rel="noopener noreferrer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                    </svg>
+                    LinkedIn
+                </a>
+
+                <a class="btn btn-ghost" href="@p.InstagramUrl" target="_blank" rel="noopener noreferrer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                    </svg>
+                    Instagram
+                </a>
+            </div>
+
+            <dl class="hero-facts">
+                <div>
+                    <dt>Atuação</dt>
+                    <dd>@p.Department</dd>
+                </div>
+                <div>
+                    <dt>Graduação</dt>
+                    <dd>Eng. de Computação · SETREM</dd>
+                </div>
+                <div>
+                    <dt>Core Stack</dt>
+                    <dd>C# · .NET · Ext JS · SQL</dd>
+                </div>
+            </dl>
+        </div>
+
+        <aside class="hero-portrait-wrap" aria-label="Foto de perfil">
+            <figure class="portrait-card">
+                <img src="@p.PhotoPath" alt="@p.PhotoAlt" width="1000" height="800" loading="eager" decoding="async" />
+                <figcaption class="portrait-caption">
+                    <span class="caption-role">@p.Role</span>
+                    <span class="caption-meta">@p.Company · @p.Age anos</span>
+                </figcaption>
+            </figure>
+        </aside>
+    </div>
+</section>
+
+<section id="sobre" class="section section-border">
+    <div class="container split-layout">
+        <div class="section-heading">
+            <span class="section-label">01 / Sobre</span>
+            <h2>Engenharia prática, código limpo e foco em quem usa.</h2>
+        </div>
+
+        <div class="prose-stack">
+            @foreach (var paragraph in p.BioParagraphs)
+            {
+                <p>@paragraph</p>
+            }
+        </div>
+    </div>
+</section>
+
+<section id="atuacao" class="section section-border">
+    <div class="container">
+        <div class="section-header-row">
+            <div class="section-heading">
+                <span class="section-label">02 / Experiência Atual</span>
+                <h2>@p.Company — Gespam Web</h2>
+            </div>
+            <div class="experience-badge">
+                <span class="badge-title">@p.Role</span>
+                <span class="badge-sub">@p.Department · @p.Location</span>
+            </div>
+        </div>
+
+        <div class="cards-grid cards-grid-3">
+            @foreach (var area in p.CurrentFocusAreas)
+            {
+                <article class="card">
+                    <span class="card-index">@area.Index</span>
+                    <h3>@area.Title</h3>
+                    <p>@area.Description</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section id="stack" class="section section-border">
+    <div class="container">
+        <div class="section-heading section-heading-wide">
+            <span class="section-label">03 / Tecnologias</span>
+            <h2>Stack que utilizo no dia a dia.</h2>
+        </div>
+
+        <div class="cards-grid cards-grid-3">
+            @foreach (var group in p.SkillGroups)
+            {
+                <article class="card skill-card">
+                    <h3>@group.Category</h3>
+                    <p class="skill-summary">@group.Summary</p>
+                    <ul class="tag-list">
+                        @foreach (var item in group.Items)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section id="formacao" class="section section-border">
+    <div class="container split-layout">
+        <div class="section-heading">
+            <span class="section-label">04 / Formação</span>
+            <h2>Base técnica e acadêmica.</h2>
+        </div>
+
+        <div class="timeline">
+            @foreach (var item in p.Education)
+            {
+                <article class="timeline-item">
+                    <div class="timeline-meta">
+                        <span class="pill">@item.Status</span>
+                        <span class="timeline-inst">@item.Institution</span>
+                    </div>
+                    <h3>@item.Course</h3>
+                    <p>@item.Description</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section id="contato" class="section">
+    <div class="container contact-grid">
+        <div class="contact-info">
+            <span class="section-label">05 / Contato</span>
+            <h2>Vamos conversar.</h2>
+            <p class="contact-intro">
+                Aberto a trocas técnicas, networking e novas conversas sobre desenvolvimento web, C#/.NET e engenharia de software.
+            </p>
+
+            <div class="contact-links">
+                <div class="contact-row">
+                    <div>
+                        <span class="contact-row-label">E-mail direto</span>
+                        <a class="contact-row-value" href="mailto:@p.Email">@p.Email</a>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-ghost copy-btn" data-copy="@p.Email">
+                        Copiar
+                    </button>
+                </div>
+
+                <a class="contact-row contact-row-link" href="@p.LinkedInUrl" target="_blank" rel="noopener noreferrer">
+                    <div>
+                        <span class="contact-row-label">LinkedIn</span>
+                        <span class="contact-row-value">linkedin.com/in/enzo-allebrand</span>
+                    </div>
+                    <span class="row-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+
+                <a class="contact-row contact-row-link" href="@p.InstagramUrl" target="_blank" rel="noopener noreferrer">
+                    <div>
+                        <span class="contact-row-label">Instagram</span>
+                        <span class="contact-row-value">@@enzo_alle</span>
+                    </div>
+                    <span class="row-arrow" aria-hidden="true">&nearr;</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="contact-form-card" data-has-errors="@(!ViewData.ModelState.IsValid ? "true" : "false")">
+            @if (!string.IsNullOrWhiteSpace(Model.ContactFeedback))
+            {
+                <div class="alert alert-success" role="status">
+                    @Model.ContactFeedback
+                </div>
+            }
+
+            <form method="post" novalidate class="contact-form">
+                <div class="field">
+                    <label asp-for="Contact.Name"></label>
+                    <input asp-for="Contact.Name" autocomplete="name" placeholder="Seu nome" />
+                    <span asp-validation-for="Contact.Name" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Contact.Email"></label>
+                    <input asp-for="Contact.Email" type="email" autocomplete="email" placeholder="voce@exemplo.com" />
+                    <span asp-validation-for="Contact.Email" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Contact.Message"></label>
+                    <textarea asp-for="Contact.Message" rows="4" placeholder="Escreva sua mensagem..."></textarea>
+                    <span asp-validation-for="Contact.Message" class="field-error"></span>
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+                    <a class="form-alt-link" href="mailto:@p.Email">ou abrir no app de e-mail</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
