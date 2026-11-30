@@ -11,6 +11,7 @@ public sealed record ProfileInfo(
     string Headline,
     string Subheadline,
     string Email,
+    string GitHubUrl,
     string LinkedInUrl,
     string InstagramUrl,
     string PhotoPath,
@@ -65,6 +66,7 @@ public static class PortfolioContent
         Headline: "Desenvolvedor Web focado em sistemas críticos para gestão pública.",
         Subheadline: "Atuo no desenvolvimento e manutenção do Gespam Web na Abase Sistemas, combinando C#, ASP.NET Core, Ext JS e bancos relacionais para entregar software confiável e eficiente.",
         Email: "enzoedu445@gmail.com",
+        GitHubUrl: "https://github.com/enzo-allebrand",
         LinkedInUrl: "https://www.linkedin.com/in/enzo-allebrand/",
         InstagramUrl: "https://www.instagram.com/enzo_alle/",
         PhotoPath: "/images/enzo-bege.jpg",
@@ -123,6 +125,21 @@ public static class PortfolioContent
                 Stack: [".NET 10", "ASP.NET Core API", "Razor Pages", "EF Core", "PostgreSQL", "JWT", "Docker"],
                 LiveUrl: "https://barbershop.enzoallebrand.dev.br/",
                 DisplayUrl: "barbershop.enzoallebrand.dev.br"
+            ),
+            new(
+                Index: "03",
+                Category: "Projeto Acadêmico · Java & Angular",
+                Title: "Gestão Financeira",
+                Description: "Aplicação full-stack de controle financeiro pessoal em Clean Architecture multi-módulo com Quarkus (Java 17), Apache Kafka para ingestão assíncrona sob alta carga e SPA em Angular 22.",
+                Highlights:
+                [
+                    "Ingestão assíncrona de transações e transferências via Apache Kafka (202 Accepted) com cache e consumidor dedicado",
+                    "Backend Maven multi-módulo (domain, application, infra, web) com JPA/Panache, PostgreSQL e autenticação JWT via Cookie HttpOnly",
+                    "Dashboard em Angular 22 com saldos por conta, CRUD protegido de contas/categorias e filtros combinados"
+                ],
+                Stack: ["Java 17", "Quarkus", "Apache Kafka", "Angular 22", "PostgreSQL", "JWT", "Docker"],
+                LiveUrl: "https://financeiro.enzoallebrand.dev.br/",
+                DisplayUrl: "financeiro.enzoallebrand.dev.br"
             )
         ],
         SkillGroups:
