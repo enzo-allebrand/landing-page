@@ -95,17 +95,19 @@ public sealed class SmtpContactEmailSender : IContactEmailSender
         }
     }
 
-    private static string SanitizeHeaderValue(string value) =>
-        value.Replace("\r", string.Empty).Replace("\n", string.Empty).Trim();
+    private static string SanitizeHeaderValue(string value) 
+        => value.Replace("\r", string.Empty).Replace("\n", string.Empty).Trim();
 
     private static string BuildBody(ContactFormInput input)
     {
+        var agora = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo"));
+
         var sb = new StringBuilder();
         sb.AppendLine("Nova mensagem enviada pela sua Landing Page:");
         sb.AppendLine();
         sb.AppendLine($"Nome: {input.Name.Trim()}");
         sb.AppendLine($"E-mail: {input.Email.Trim()}");
-        sb.AppendLine($"Data (UTC): {DateTimeOffset.UtcNow:dd/MM/yyyy HH:mm:ss}");
+        sb.AppendLine($"Data: {agora:dd/MM/yyyy HH:mm:ss}");
         sb.AppendLine();
         sb.AppendLine("Mensagem:");
         sb.AppendLine(input.Message.Trim());
