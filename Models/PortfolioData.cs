@@ -63,8 +63,8 @@ public static class PortfolioContent
         Company: "Abase Sistemas",
         Department: "Folha de Pagamento · RH",
         Location: "Três de Maio, RS",
-        Headline: "Desenvolvedor Web focado em sistemas críticos para gestão pública.",
-        Subheadline: "Atuo no desenvolvimento e manutenção do Gespam Web na Abase Sistemas, combinando C#, ASP.NET Core, Ext JS e bancos relacionais para entregar software confiável e eficiente.",
+        Headline: "Desenvolvedor Web focado em sistemas para gestão pública.",
+        Subheadline: "Atuo no desenvolvimento e manutenção do GespamWeb e Portal do Servidor na Abase Sistemas, combinando C#, ASP.NET Core, Ext JS e bancos relacionais para entregar software confiável e eficiente.",
         Email: "enzoedu445@gmail.com",
         GitHubUrl: "https://github.com/enzo-allebrand",
         LinkedInUrl: "https://www.linkedin.com/in/enzo-allebrand/",
@@ -74,14 +74,14 @@ public static class PortfolioContent
         BioParagraphs:
         [
             "Tenho 20 anos, sou técnico em Mecatrônica formado pelo IFFar – Campus Santa Rosa e atualmente curso Engenharia de Computação na SETREM.",
-            "Na Abase Sistemas, em Três de Maio – RS, trabalho como Desenvolvedor Web no setor de Folha de Pagamento (RH), contribuindo diariamente na evolução do Gespam Web. Meu foco está em escrever código claro, manter regras de negócio consistentes e construir soluções práticas que atendam tanto aos usuários quanto às exigências da gestão pública."
+            "Na Abase Sistemas, em Três de Maio – RS, trabalho como Desenvolvedor Web no setor de Folha de Pagamento (RH), contribuindo diariamente na evolução do GespamWeb e no Portal do Servidor. Meu foco está em escrever código claro, manter regras de negócio consistentes e construir soluções práticas que atendam tanto aos usuários quanto às exigências da gestão pública."
         ],
         CurrentFocusAreas:
         [
             new(
                 "01",
                 "Módulo de Folha de Pagamento",
-                "Desenvolvimento e manutenção contínua de rotinas e regras de RH no Gespam Web, garantindo precisão, conformidade e estabilidade operacional."
+                "Desenvolvimento e manutenção contínua de rotinas e regras de RH no GespamWeb, garantindo precisão, conformidade e estabilidade operacional."
             ),
             new(
                 "02",
