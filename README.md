@@ -4,12 +4,13 @@ Landing page pessoal construída com **C#** e **ASP.NET Core Razor Pages (.NET 1
 
 ## Estrutura do projeto
 
-- `Models/PortfolioData.cs` — conteúdo da página (bio, atuação, projetos, stack e formação) centralizado em `record`s tipados.
+- `Models/PortfolioData.cs` — conteúdo da página (bio, experiência, projetos, stack e formação) centralizado em `record`s tipados.
 - `Models/ContactFormInput.cs` & `Models/EmailSettings.cs` — validação do formulário (`DataAnnotations`) e configuração SMTP.
 - `Services/SmtpContactEmailSender.cs` — envio real de e-mails via SMTP (`STARTTLS`) com `Reply-To` do visitante e backup em `App_Data/contact-messages.jsonl`.
 - `Pages/Index.cshtml` & `Pages/Index.cshtml.cs` — página única por etapas com `OnPostAsync` (PRG + antiforgery).
-- `Pages/Shared/_Layout.cshtml` — layout minimalista com barra lateral esquerda no mobile e alternância de tema claro/escuro.
-- `wwwroot/css/site.css` & `wwwroot/js/site.js` — CSS puro, scroll por etapas no desktop e drawer lateral no celular.
+- `Pages/Shared/_Layout.cshtml` — layout com menu lateral no mobile, trilho de seções no desktop, barra de progresso e alternância de tema claro/escuro (paleta do Observatório CREPOP, fonte Inter).
+- `wwwroot/css/site.css` & `wwwroot/js/site.js` — CSS puro com `scroll-snap` (proximity) no desktop, revelação das seções ao rolar e drawer lateral no celular.
+- `wwwroot/images/projects/` — capturas dos projetos (WebP) e a tela de acesso do suporte do Portal do Servidor.
 
 ## Como executar
 

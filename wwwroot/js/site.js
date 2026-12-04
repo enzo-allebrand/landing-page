@@ -1,11 +1,12 @@
 (() => {
     const root = document.documentElement;
-    const header = document.querySelector('.site-header');
     const themeToggle = document.getElementById('theme-toggle');
     const menuToggle = document.getElementById('menu-toggle');
     const drawerClose = document.getElementById('drawer-close');
     const drawer = document.getElementById('mobile-drawer');
     const backdrop = document.getElementById('nav-backdrop');
+    const progressBar = document.getElementById('scroll-progress-bar');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     // Theme switcher
     if (themeToggle) {
@@ -100,176 +101,98 @@
         });
     });
 
-    // Step-based section navigation (1 wheel gesture = 1 step on desktop)
-    const stepSections = Array.from(document.querySelectorAll('.step-section'));
-    const allNavLinks = Array.from(document.querySelectorAll('.desktop-nav a[href^="#"], .drawer-nav a[href^="#"]'));
-    const getHeaderHeight = () => (header ? header.offsetHeight : 68);
-
-    const getStepTargetTop = (index) => {
-        if (index <= 0) return 0;
-        return Math.max(0, Math.round(stepSections[index].offsetTop - getHeaderHeight()));
-    };
-
-    const setActiveNav = (sectionId) => {
-        allNavLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.getAttribute('href') === `#${sectionId}`);
-        });
-    };
-
-    const getCurrentStepIndex = () => {
-        if (stepSections.length === 0) return -1;
-        const currentY = window.scrollY;
-        let closestIndex = 0;
-        let closestDist = Infinity;
-
-        for (let i = 0; i < stepSections.length; i++) {
-            const dist = Math.abs(getStepTargetTop(i) - currentY);
-            if (dist < closestDist) {
-                closestDist = dist;
-                closestIndex = i;
-            }
-        }
-        return closestIndex;
-    };
-
-    let isStepping = false;
-    let stepUnlockTimer = null;
-
-    const scrollToStep = (index) => {
-        if (index < 0 || index >= stepSections.length) return;
-        const target = stepSections[index];
-        const top = getStepTargetTop(index);
-
-        isStepping = true;
-        if (stepUnlockTimer) clearTimeout(stepUnlockTimer);
-
-        setActiveNav(target.id);
-        window.scrollTo({ top, behavior: 'smooth' });
-
-        stepUnlockTimer = setTimeout(() => {
-            isStepping = false;
-        }, 680);
-    };
-
-    const desktopWheelQuery = window.matchMedia('(min-width: 961px) and (pointer: fine)');
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    const canScrollInsideTarget = (target, deltaY) => {
-        if (!(target instanceof Element)) return false;
-        const scrollable = target.closest('textarea, [data-allow-scroll]');
-        if (!scrollable) return false;
-        if (deltaY > 0) {
-            return scrollable.scrollTop + scrollable.clientHeight < scrollable.scrollHeight - 1;
-        }
-        return scrollable.scrollTop > 0;
-    };
-
-    window.addEventListener(
-        'wheel',
-        (event) => {
-            if (!desktopWheelQuery.matches || reducedMotionQuery.matches) return;
-            if (stepSections.length < 2 || isDrawerOpen() || event.ctrlKey) return;
-            if (Math.abs(event.deltaY) <= Math.abs(event.deltaX) || Math.abs(event.deltaY) < 8) return;
-            if (canScrollInsideTarget(event.target, event.deltaY)) return;
-
-            if (isStepping) {
-                event.preventDefault();
-                return;
-            }
-
-            const currentIndex = getCurrentStepIndex();
-            if (currentIndex < 0) return;
-
-            const currentSection = stepSections[currentIndex];
-            const rect = currentSection.getBoundingClientRect();
-            const headerH = getHeaderHeight();
-            const availableH = window.innerHeight - headerH;
-            const direction = event.deltaY > 0 ? 1 : -1;
-
-            // Only allow internal scrolling when a section genuinely overflows the viewport significantly
-            const overflowsViewport = rect.height > availableH + 140;
-            if (overflowsViewport) {
-                if (direction > 0 && rect.bottom > window.innerHeight + 60) {
-                    return;
-                }
-                if (direction < 0 && rect.top < headerH - 60) {
-                    return;
-                }
-            }
-
-            const nextIndex = currentIndex + direction;
-            if (nextIndex < 0) return;
-
-            // Allow scrolling naturally into footer at the end of the last section
-            if (nextIndex >= stepSections.length) {
-                return;
-            }
-
-            event.preventDefault();
-            scrollToStep(nextIndex);
-        },
-        { passive: false }
-    );
-
-    // Smooth aligned anchor navigation for internal section links
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener('click', (event) => {
-            const hash = anchor.getAttribute('href');
-            if (!hash || hash === '#') return;
-            const targetIdx = stepSections.findIndex((section) => `#${section.id}` === hash);
-            if (targetIdx === -1) return;
-
-            event.preventDefault();
-            scrollToStep(targetIdx);
-            if (history.replaceState) {
-                history.replaceState(null, '', hash);
-            }
-        });
-    });
-
-    // Keyboard PageDown / PageUp support on desktop
-    document.addEventListener('keydown', (event) => {
-        if (!desktopWheelQuery.matches || isDrawerOpen()) return;
-        const tag = event.target instanceof Element ? event.target.tagName : '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-
-        if (event.key === 'PageDown' || event.key === 'PageUp') {
-            const currentIndex = getCurrentStepIndex();
-            const nextIndex = currentIndex + (event.key === 'PageDown' ? 1 : -1);
-            if (nextIndex >= 0 && nextIndex < stepSections.length) {
-                event.preventDefault();
-                if (!isStepping) scrollToStep(nextIndex);
-            }
-        }
-    });
-
-    // Keep active nav link synced during manual / mobile scroll
-    let scrollTick = false;
-    window.addEventListener(
-        'scroll',
-        () => {
-            if (scrollTick) return;
-            scrollTick = true;
-            requestAnimationFrame(() => {
-                const idx = getCurrentStepIndex();
-                if (idx >= 0 && stepSections[idx]) {
-                    setActiveNav(stepSections[idx].id);
-                }
-                scrollTick = false;
-            });
-        },
-        { passive: true }
-    );
-
-    // Initial active nav sync
-    const initialIdx = getCurrentStepIndex();
-    if (initialIdx >= 0 && stepSections[initialIdx]) {
-        setActiveNav(stepSections[initialIdx].id);
+    // Reveal on enter (scroll nativo; o snap fica a cargo do CSS)
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
+        const revealObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+        );
+        revealItems.forEach((item) => revealObserver.observe(item));
+    } else {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
     }
 
-    // Scroll to contact form when server-side validation fails
+    // Active section (header nav, drawer and side rail) + scroll progress
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const navLinks = Array.from(document.querySelectorAll('.desktop-nav a, .drawer-nav a, .section-rail a'));
+
+    const setActive = (id) => {
+        navLinks.forEach((link) => {
+            const isActive = link.getAttribute('href') === `#${id}`;
+            link.classList.toggle('is-active', isActive);
+            if (isActive) {
+                link.setAttribute('aria-current', 'true');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    };
+
+    const update = () => {
+        const marker = window.innerHeight * 0.35;
+        let current = sections[0];
+        for (const section of sections) {
+            if (section.getBoundingClientRect().top <= marker) {
+                current = section;
+            }
+        }
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        if (atBottom && sections.length) {
+            current = sections[sections.length - 1];
+        }
+        if (current) setActive(current.id);
+
+        if (progressBar) {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            progressBar.style.transform = `scaleX(${ratio})`;
+        }
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            update();
+            ticking = false;
+        });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+
+    // Posição inicial, aplicada após o load (depois do scroll nativo para o fragmento da URL):
+    // 1) erro de validação no formulário: centraliza o formulário;
+    // 2) URL com âncora (ex.: redirect para #contato): reposiciona, pois o scroll-snap pode devolver a página ao topo.
     const formCard = document.querySelector('.contact-form-card[data-has-errors="true"]');
     if (formCard) {
-        formCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        formCard.classList.add('is-visible');
     }
+
+    window.addEventListener('load', () => {
+        requestAnimationFrame(() => {
+            if (formCard) {
+                formCard.scrollIntoView({ behavior: 'auto', block: 'center' });
+                return;
+            }
+
+            if (!location.hash || location.hash.length < 2) return;
+            const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (!target) return;
+            const headerHeight = document.querySelector('.site-header')?.offsetHeight ?? 0;
+            if (Math.abs(target.getBoundingClientRect().top - headerHeight) > 4) {
+                target.scrollIntoView({ behavior: 'auto', block: 'start' });
+            }
+        });
+    });
 })();
