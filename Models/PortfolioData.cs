@@ -17,27 +17,36 @@ public sealed record ProfileInfo(
     string PhotoPath,
     string PhotoAlt,
     IReadOnlyList<string> BioParagraphs,
-    IReadOnlyList<FocusArea> CurrentFocusAreas,
+    WorkExperience Work,
     IReadOnlyList<ProjectItem> Projects,
     IReadOnlyList<SkillGroup> SkillGroups,
     IReadOnlyList<EducationItem> Education
 );
 
+public sealed record WorkExperience(
+    string Since,
+    string Summary,
+    string ImagePath,
+    string ImageAlt,
+    string ImageCaption,
+    IReadOnlyList<FocusArea> FocusAreas
+);
+
 public sealed record FocusArea(
-    string Index,
     string Title,
     string Description
 );
 
 public sealed record ProjectItem(
-    string Index,
-    string Category,
+    string Kind,
     string Title,
     string Description,
     IReadOnlyList<string> Highlights,
     IReadOnlyList<string> Stack,
     string LiveUrl,
-    string DisplayUrl
+    string DisplayUrl,
+    string ImagePath,
+    string ImageAlt
 );
 
 public sealed record SkillGroup(
@@ -48,6 +57,7 @@ public sealed record SkillGroup(
 
 public sealed record EducationItem(
     string Status,
+    string Period,
     string Course,
     string Institution,
     string Description
@@ -55,16 +65,18 @@ public sealed record EducationItem(
 
 public static class PortfolioContent
 {
+    private const int AgeYears = 20;
+
     public static ProfileInfo Default { get; } = new(
         Name: "Enzo Allebrand",
         FirstName: "Enzo",
-        Age: 20,
+        Age: AgeYears,
         Role: "Desenvolvedor Web",
         Company: "Abase Sistemas",
-        Department: "Folha de Pagamento · RH",
+        Department: "Folha de Pagamento (RH)",
         Location: "Três de Maio, RS",
-        Headline: "Desenvolvedor Web focado em sistemas para gestão pública.",
-        Subheadline: "Atuo no desenvolvimento e manutenção do GespamWeb e Portal do Servidor na Abase Sistemas, combinando C#, ASP.NET Core, Ext JS e bancos relacionais para entregar software confiável e eficiente.",
+        Headline: "Desenvolvo sistemas web para gestão pública.",
+        Subheadline: "Trabalho na Abase Sistemas, no time de Folha de Pagamento, com C#, ASP.NET Core, Ext JS e SQL. Fora do expediente, construo projetos pessoais e da faculdade para estudar arquitetura e banco de dados.",
         Email: "enzoedu445@gmail.com",
         GitHubUrl: "https://github.com/enzo-allebrand",
         LinkedInUrl: "https://www.linkedin.com/in/enzo-allebrand/",
@@ -73,106 +85,116 @@ public static class PortfolioContent
         PhotoAlt: "Foto de Enzo Allebrand",
         BioParagraphs:
         [
-            "Tenho 20 anos, sou técnico em Mecatrônica formado pelo IFFar – Campus Santa Rosa e atualmente curso Engenharia de Computação na SETREM.",
-            "Na Abase Sistemas, em Três de Maio – RS, trabalho como Desenvolvedor Web no setor de Folha de Pagamento (RH), contribuindo diariamente na evolução do GespamWeb e no Portal do Servidor. Meu foco está em escrever código claro, manter regras de negócio consistentes e construir soluções práticas que atendam tanto aos usuários quanto às exigências da gestão pública."
+            $"Tenho {AgeYears} anos, sou técnico em Mecatrônica pelo IFFar (Campus Santa Rosa) e curso Engenharia de Computação na SETREM, em Três de Maio.",
+            "Trabalho com sistemas usados por prefeituras e servidores públicos, em que uma regra de negócio errada aparece direto no contracheque de alguém. Por isso gosto de código previsível, testado e fácil de manter.",
+            "Nos projetos pessoais e da faculdade, vou além do que uso no dia a dia: busca textual no PostgreSQL, controle de concorrência, mensageria com Kafka e deploy com Docker no meu próprio servidor."
         ],
-        CurrentFocusAreas:
-        [
-            new(
-                "01",
-                "Módulo de Folha de Pagamento",
-                "Desenvolvimento e manutenção contínua de rotinas e regras de RH no GespamWeb, garantindo precisão, conformidade e estabilidade operacional."
-            ),
-            new(
-                "02",
-                "API de Relatórios",
-                "Construção e evolução de endpoints em ASP.NET Core para extração e consolidação de dados estratégicos voltados à gestão pública."
-            ),
-            new(
-                "03",
-                "Portal do Servidor",
-                "Melhorias de interface e experiência de uso para conectar servidores públicos às suas informações de forma simples, rápida e segura."
-            )
-        ],
+        Work: new(
+            Since: "desde agosto de 2025",
+            Summary: "Faço parte do time de Folha de Pagamento (RH). Desenvolvo e mantenho módulos do GespamWeb e do Portal do Servidor, os sistemas que prefeituras usam para gerir a vida funcional dos seus servidores.",
+            ImagePath: "/images/projects/portal-servidor-login.webp",
+            ImageAlt: "Tela de acesso de suporte do Portal do Servidor, com campos de usuário e senha vazios",
+            ImageCaption: "Tela de acesso do suporte do Portal do Servidor. As telas internas não aparecem aqui porque exibem dados de servidores.",
+            FocusAreas:
+            [
+                new(
+                    "GespamWeb · Folha de Pagamento",
+                    "Desenvolvimento e manutenção das rotinas e regras de RH do módulo de folha."
+                ),
+                new(
+                    "API de Relatórios",
+                    "Endpoints em ASP.NET Core que consolidam dados da folha para relatórios de gestão."
+                ),
+                new(
+                    "Portal do Servidor",
+                    "Melhorias de interface no portal em que o servidor consulta contracheque, férias e ponto."
+                )
+            ]
+        ),
         Projects:
         [
             new(
-                Index: "01",
-                Category: "Acervo Técnico · Políticas Públicas",
+                Kind: "Acadêmico · SETREM",
                 Title: "Observatório CREPOP",
-                Description: "Portal web em Clean Architecture para consulta qualificada às Referências Técnicas em Psicologia (CREPOP/CFP), com busca textual avançada, rastreabilidade de legislação e proteção ao sigilo profissional.",
+                Description: "Portal para consultar as Referências Técnicas em Psicologia do CREPOP/CFP. A busca mostra o trecho encontrado, a edição vigente e a página exata do documento original.",
                 Highlights:
                 [
-                    "Busca full-text em PostgreSQL com índices GIN, to_tsvector e destaque de trechos (ts_headline)",
-                    "Row Level Security (RLS), triggers de auditoria, versionamento atômico de PDFs e guardrails LGPD no banco",
-                    "Deploy containerizado com Docker, manifestos Kubernetes e suíte de testes em xUnit + Moq"
+                    "Busca full-text no PostgreSQL (índices GIN, to_tsvector e ts_headline) com destaque do trecho",
+                    "Row Level Security, triggers de auditoria e versionamento de PDFs no banco",
+                    "Clean Architecture em .NET 10, testes com xUnit + NSubstitute, Docker e manifestos Kubernetes"
                 ],
-                Stack: [".NET 10", "Razor Pages", "Dapper", "PostgreSQL", "RLS & Triggers", "PdfPig", "Docker"],
+                Stack: [".NET 10", "Razor Pages", "Dapper", "PostgreSQL", "PdfPig", "Docker"],
                 LiveUrl: "https://psico.enzoallebrand.dev.br/",
-                DisplayUrl: "psico.enzoallebrand.dev.br"
+                DisplayUrl: "psico.enzoallebrand.dev.br",
+                ImagePath: "/images/projects/crepop-busca.webp",
+                ImageAlt: "Tela de busca do Observatório CREPOP com o termo “sigilo profissional” destacado em dois documentos"
             ),
             new(
-                Index: "02",
-                Category: "Web API & Gestão · Agendamento",
+                Kind: "Projeto pessoal",
                 Title: "BarberShop",
-                Description: "Plataforma completa de agendamento e gestão para barbearias em arquitetura em camadas, unindo API REST segura, painel web responsivo, agendamento recorrente automatizado e controle de concorrência.",
+                Description: "Sistema de agendamento para barbearias. O cliente escolhe serviço, profissional e horário sem precisar de cadastro, e o dono acompanha a agenda em um painel administrativo.",
                 Highlights:
                 [
-                    "Prevenção a duplo agendamento via transações e PostgreSQL Advisory Locks (pg_advisory_xact_lock)",
-                    "Autenticação JWT Bearer, hash PBKDF2-HMAC-SHA256, rate limiting nativo e worker semanal para horários fixos",
-                    "Painel administrativo com dashboard em ApexCharts e testes unitários de negócio e segurança em xUnit + Moq"
+                    "Advisory locks do PostgreSQL (pg_advisory_xact_lock) impedem dois agendamentos no mesmo horário",
+                    "API REST com JWT, senhas em PBKDF2-HMAC-SHA256, rate limiting e worker semanal para horários fixos",
+                    "Painel com gráficos em ApexCharts; testes de regra de negócio e segurança com xUnit + NSubstitute"
                 ],
-                Stack: [".NET 10", "ASP.NET Core API", "Razor Pages", "EF Core", "PostgreSQL", "JWT", "Docker"],
+                Stack: [".NET 10", "ASP.NET Core", "EF Core", "PostgreSQL", "JWT", "Docker"],
                 LiveUrl: "https://barbershop.enzoallebrand.dev.br/",
-                DisplayUrl: "barbershop.enzoallebrand.dev.br"
+                DisplayUrl: "barbershop.enzoallebrand.dev.br",
+                ImagePath: "/images/projects/barbershop-agendamento.webp",
+                ImageAlt: "Tela de agendamento do BarberShop com serviço, profissional, calendário e horários disponíveis"
             ),
             new(
-                Index: "03",
-                Category: "Projeto Acadêmico · Java & Angular",
-                Title: "Gestão Financeira",
-                Description: "Aplicação full-stack de controle financeiro pessoal em Clean Architecture multi-módulo com Quarkus (Java 17), Apache Kafka para ingestão assíncrona sob alta carga e SPA em Angular 22.",
+                Kind: "Acadêmico · SETREM",
+                Title: "Verba",
+                Description: "Controle financeiro pessoal com contas, categorias, lançamentos e transferências. Os lançamentos passam por uma fila no Kafka, e o painel mostra o saldo de cada conta.",
                 Highlights:
                 [
-                    "Ingestão assíncrona de transações e transferências via Apache Kafka (202 Accepted) com cache e consumidor dedicado",
-                    "Backend Maven multi-módulo (domain, application, infra, web) com JPA/Panache, PostgreSQL e autenticação JWT via Cookie HttpOnly",
-                    "Dashboard em Angular 22 com saldos por conta, CRUD protegido de contas/categorias e filtros combinados"
+                    "Lançamentos e transferências publicados no Apache Kafka (202 Accepted) e processados por um consumidor dedicado",
+                    "Backend Maven multi-módulo (domain, application, infra, web) com JPA/Panache e JWT em cookie HttpOnly",
+                    "SPA em Angular 22 com saldo por conta, filtros combinados e tema escuro"
                 ],
-                Stack: ["Java 17", "Quarkus", "Apache Kafka", "Angular 22", "PostgreSQL", "JWT", "Docker"],
+                Stack: ["Java 17", "Quarkus", "Apache Kafka", "Angular 22", "PostgreSQL", "Docker"],
                 LiveUrl: "https://financeiro.enzoallebrand.dev.br/",
-                DisplayUrl: "financeiro.enzoallebrand.dev.br"
+                DisplayUrl: "financeiro.enzoallebrand.dev.br",
+                ImagePath: "/images/projects/verba-painel.webp",
+                ImageAlt: "Painel do Verba com saldo consolidado, receitas, despesas e saldo de três contas"
             )
         ],
         SkillGroups:
         [
             new(
-                "Backend & Plataforma .NET",
-                "Arquitetura web, APIs e regras de negócio estruturadas.",
-                ["C#", ".NET", "ASP.NET Core", "Razor Pages", "APIs REST"]
+                "No trabalho",
+                "O que uso todo dia na Abase.",
+                ["C#", ".NET", "ASP.NET Core", "Ext JS", "JavaScript", "SQL", "Sybase Anywhere 12"]
             ),
             new(
-                "Frontend & Interface Web",
-                "Interfaces corporativas responsivas e manutenção de aplicações ricas.",
-                ["Ext JS", "JavaScript", "HTML5", "CSS3"]
+                "Nos projetos",
+                "O que estudo e aplico fora do expediente.",
+                ["PostgreSQL", "Dapper", "EF Core", "Java", "Quarkus", "Angular", "Apache Kafka"]
             ),
             new(
-                "Bancos de Dados Relacionais",
-                "Consultas SQL otimizadas, integridade e modelagem para alto volume de regras.",
-                ["SQL", "PostgreSQL", "Sybase Anywhere 12"]
+                "Infra e testes",
+                "Para publicar e manter os projetos no ar.",
+                ["Docker", "Kubernetes", "GitHub Actions", "xUnit", "NSubstitute", "Git"]
             )
         ],
         Education:
         [
             new(
                 "Em andamento",
+                "fev/2025 – previsão 2030",
                 "Bacharelado em Engenharia de Computação",
                 "SETREM · Três de Maio, RS",
-                "Aprofundamento em engenharia de software, estruturas de dados, arquitetura de sistemas e fundamentos computacionais."
+                "Curso em paralelo ao trabalho na Abase. Os projetos Observatório CREPOP e Verba saíram das disciplinas."
             ),
             new(
                 "Concluído",
+                "fev/2022 – jan/2025",
                 "Técnico em Mecatrônica",
-                "IFFar – Campus Santa Rosa",
-                "Base sólida em lógica, eletrônica, automação e resolução analítica de problemas técnicos."
+                "IFFar · Campus Santa Rosa, RS",
+                "Formação técnica em eletrônica, automação e programação."
             )
         ]
     );

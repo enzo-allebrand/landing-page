@@ -4,17 +4,12 @@
     var p = Model.Profile;
 }
 
-<section id="topo" class="hero section-border step-section">
+<section id="topo" class="hero snap-section" data-section="Início">
     <div class="container hero-grid">
-        <div class="hero-content">
-            <p class="eyebrow">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>@p.Location · @p.Company</span>
-            </p>
+        <div class="hero-content reveal">
+            <p class="hero-kicker">@p.Role · @p.Location</p>
 
-            <h1 class="hero-title">
-                @p.Name<span class="title-muted">.</span>
-            </h1>
+            <h1 class="hero-title">@p.Name</h1>
 
             <p class="hero-lead">@p.Headline</p>
             <p class="hero-sub">@p.Subheadline</p>
@@ -23,7 +18,7 @@
                 <a class="btn btn-primary" href="#projetos">
                     Ver projetos
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14m-7-7 7 7-7 7"></path>
+                        <path d="M12 5v14m-7-7 7 7 7-7"></path>
                     </svg>
                 </a>
 
@@ -40,51 +35,36 @@
                     </svg>
                     LinkedIn
                 </a>
-
-                <a class="btn btn-ghost" href="@p.InstagramUrl" target="_blank" rel="noopener noreferrer">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-                    </svg>
-                    Instagram
-                </a>
             </div>
 
             <dl class="hero-facts">
                 <div>
-                    <dt>Atuação</dt>
-                    <dd>@p.Department</dd>
+                    <dt>Trabalho</dt>
+                    <dd>@p.Company</dd>
                 </div>
                 <div>
                     <dt>Graduação</dt>
                     <dd>Eng. de Computação · SETREM</dd>
                 </div>
                 <div>
-                    <dt>Core Stack</dt>
+                    <dt>Stack principal</dt>
                     <dd>C# · .NET · Ext JS · SQL</dd>
                 </div>
             </dl>
         </div>
 
-        <aside class="hero-portrait-wrap" aria-label="Foto de perfil">
-            <figure class="portrait-card">
-                <img src="@p.PhotoPath" alt="@p.PhotoAlt" width="1000" height="800" loading="eager" decoding="async" />
-                <figcaption class="portrait-caption">
-                    <span class="caption-role">@p.Role</span>
-                    <span class="caption-meta">@p.Company · @p.Age anos</span>
-                </figcaption>
-            </figure>
-        </aside>
+        <figure class="hero-portrait reveal">
+            <img src="@p.PhotoPath" alt="@p.PhotoAlt" width="1000" height="800" loading="eager" decoding="async" />
+        </figure>
     </div>
 </section>
 
-<section id="sobre" class="section section-border step-section">
-    <div class="container split-layout">
-        <div class="section-heading">
-            <span class="section-label">01 / Sobre</span>
-            <h2>Engenharia prática, código limpo e foco em quem usa.</h2>
-        </div>
+<section id="sobre" class="section snap-section" data-section="Sobre">
+    <div class="container split-layout reveal">
+        <header class="section-head">
+            <p class="section-kicker">Sobre</p>
+            <h2>Um pouco sobre mim</h2>
+        </header>
 
         <div class="prose-stack">
             @foreach (var paragraph in p.BioParagraphs)
@@ -95,84 +75,79 @@
     </div>
 </section>
 
-<section id="atuacao" class="section section-border step-section">
+<section id="experiencia" class="section section-alt snap-section" data-section="Experiência">
     <div class="container">
-        <div class="section-header-row">
-            <div class="section-heading">
-                <span class="section-label">02 / Experiência Atual</span>
-                <h2>@p.Company — GespamWeb</h2>
-            </div>
-            <div class="experience-badge">
-                <span class="badge-title">@p.Role</span>
-                <span class="badge-sub">@p.Department · @p.Location</span>
-            </div>
-        </div>
+        <header class="section-head section-head-wide reveal">
+            <p class="section-kicker">Experiência</p>
+            <h2>@p.Company</h2>
+            <p class="section-lead">@p.Role · @p.Department · @p.Work.Since</p>
+        </header>
 
-        <div class="cards-grid cards-grid-3">
-            @foreach (var area in p.CurrentFocusAreas)
-            {
-                <article class="card">
-                    <span class="card-index">@area.Index</span>
-                    <h3>@area.Title</h3>
-                    <p>@area.Description</p>
-                </article>
-            }
+        <div class="work-grid">
+            <figure class="shot work-shot reveal">
+                <img src="@p.Work.ImagePath" alt="@p.Work.ImageAlt" width="1440" height="808" loading="lazy" decoding="async" />
+                <figcaption>@p.Work.ImageCaption</figcaption>
+            </figure>
+
+            <div class="work-body reveal">
+                <p class="work-summary">@p.Work.Summary</p>
+
+                <dl class="focus-list">
+                    @foreach (var area in p.Work.FocusAreas)
+                    {
+                        <div>
+                            <dt>@area.Title</dt>
+                            <dd>@area.Description</dd>
+                        </div>
+                    }
+                </dl>
+            </div>
         </div>
     </div>
 </section>
 
-<section id="projetos" class="section section-border step-section">
+<section id="projetos" class="section snap-section" data-section="Projetos">
     <div class="container">
-        <div class="section-header-row">
-            <div class="section-heading">
-                <span class="section-label">03 / Projetos</span>
-                <h2>Aplicações publicadas em produção.</h2>
-            </div>
-            <p class="section-subtitle">
-                Sistemas completos em .NET 10, Java/Quarkus, Angular e PostgreSQL, no ar em domínio próprio.
-            </p>
-        </div>
+        <header class="section-head section-head-wide reveal">
+            <p class="section-kicker">Projetos</p>
+            <h2>Projetos pessoais e da faculdade</h2>
+            <p class="section-lead">Todos estão publicados no meu domínio e podem ser abertos no navegador.</p>
+        </header>
 
-        <div class="cards-grid cards-grid-3 projects-grid">
+        <div class="project-list">
             @foreach (var project in p.Projects)
             {
-                <article class="card project-card">
-                    <div class="project-top">
-                        <span class="project-meta">@project.Index · @project.Category</span>
-                        <span class="pill pill-live">
-                            <span class="live-dot" aria-hidden="true"></span>
-                            Online
-                        </span>
-                    </div>
+                <article class="project">
+                    <a class="shot project-shot reveal" href="@project.LiveUrl" target="_blank" rel="noopener noreferrer" aria-label="Abrir @project.Title em nova aba">
+                        <img src="@project.ImagePath" alt="@project.ImageAlt" width="1280" height="800" loading="lazy" decoding="async" />
+                    </a>
 
-                    <div class="project-title-row">
+                    <div class="project-body reveal">
+                        <p class="project-kind">@project.Kind</p>
                         <h3>@project.Title</h3>
-                        <a class="project-domain" href="@project.LiveUrl" target="_blank" rel="noopener noreferrer">
-                            @project.DisplayUrl <span aria-hidden="true">&nearr;</span>
-                        </a>
-                    </div>
+                        <p class="project-desc">@project.Description</p>
 
-                    <p class="project-desc">@project.Description</p>
+                        <ul class="project-highlights">
+                            @foreach (var highlight in project.Highlights)
+                            {
+                                <li>@highlight</li>
+                            }
+                        </ul>
 
-                    <ul class="project-highlights">
-                        @foreach (var highlight in project.Highlights)
-                        {
-                            <li>@highlight</li>
-                        }
-                    </ul>
-
-                    <div class="project-footer">
-                        <ul class="tag-list">
+                        <ul class="tag-list" aria-label="Tecnologias">
                             @foreach (var tech in project.Stack)
                             {
                                 <li>@tech</li>
                             }
                         </ul>
 
-                        <a class="btn btn-sm btn-ghost project-cta" href="@project.LiveUrl" target="_blank" rel="noopener noreferrer">
-                            Abrir aplicação
-                            <span aria-hidden="true">&nearr;</span>
-                        </a>
+                        <div class="project-links">
+                            <a class="btn btn-sm btn-primary" href="@project.LiveUrl" target="_blank" rel="noopener noreferrer">
+                                Abrir projeto
+                                <span aria-hidden="true">&nearr;</span>
+                            </a>
+                            <span class="project-domain">@project.DisplayUrl</span>
+                        </div>
                     </div>
                 </article>
             }
@@ -180,67 +155,70 @@
     </div>
 </section>
 
-<section id="stack" class="section section-border step-section">
+<section id="stack" class="section section-alt snap-section" data-section="Stack">
     <div class="container">
-        <div class="section-heading section-heading-wide">
-            <span class="section-label">04 / Tecnologias</span>
-            <h2>Stack que utilizo no dia a dia.</h2>
-        </div>
+        <header class="section-head section-head-wide reveal">
+            <p class="section-kicker">Stack</p>
+            <h2>Tecnologias que uso</h2>
+        </header>
 
-        <div class="cards-grid cards-grid-3">
+        <div class="skill-grid">
             @foreach (var group in p.SkillGroups)
             {
-                <article class="card skill-card">
+                <div class="skill-group reveal">
                     <h3>@group.Category</h3>
-                    <p class="skill-summary">@group.Summary</p>
+                    <p>@group.Summary</p>
                     <ul class="tag-list">
                         @foreach (var item in group.Items)
                         {
                             <li>@item</li>
                         }
                     </ul>
-                </article>
+                </div>
             }
         </div>
     </div>
 </section>
 
-<section id="formacao" class="section section-border step-section">
-    <div class="container split-layout">
-        <div class="section-heading">
-            <span class="section-label">05 / Formação</span>
-            <h2>Base técnica e acadêmica.</h2>
-        </div>
+<section id="formacao" class="section snap-section" data-section="Formação">
+    <div class="container split-layout reveal">
+        <header class="section-head">
+            <p class="section-kicker">Formação</p>
+            <h2>Formação acadêmica e técnica</h2>
+        </header>
 
-        <div class="timeline">
+        <ol class="edu-list">
             @foreach (var item in p.Education)
             {
-                <article class="timeline-item">
-                    <div class="timeline-meta">
+                <li>
+                    <div class="edu-when">
                         <span class="pill">@item.Status</span>
-                        <span class="timeline-inst">@item.Institution</span>
+                        <span class="edu-period">@item.Period</span>
                     </div>
-                    <h3>@item.Course</h3>
-                    <p>@item.Description</p>
-                </article>
+                    <div>
+                        <h3>@item.Course</h3>
+                        <p class="edu-inst">@item.Institution</p>
+                        <p>@item.Description</p>
+                    </div>
+                </li>
             }
-        </div>
+        </ol>
     </div>
 </section>
 
-<section id="contato" class="section step-section">
+<section id="contato" class="section section-alt snap-section" data-section="Contato">
     <div class="container contact-grid">
-        <div class="contact-info">
-            <span class="section-label">06 / Contato</span>
-            <h2>Vamos conversar.</h2>
+        <div class="contact-info reveal">
+            <p class="section-kicker">Contato</p>
+            <h2>Entre em contato</h2>
             <p class="contact-intro">
-                Aberto a trocas técnicas, networking e novas conversas sobre desenvolvimento web, C#/.NET e engenharia de software.
+                Para conversar sobre desenvolvimento, projetos ou oportunidades, use o formulário ou me mande um e-mail.
             </p>
 
             <div class="contact-links">
                 <div class="contact-row">
                     <div>
-                        <span class="contact-row-label">E-mail direto</span>
+                        <span class="contact-row-label">E-mail</span>
                         <a class="contact-row-value" href="mailto:@p.Email">@p.Email</a>
                     </div>
                     <button type="button" class="btn btn-sm btn-ghost copy-btn" data-copy="@p.Email">
@@ -274,7 +252,7 @@
             </div>
         </div>
 
-        <div class="contact-form-card" data-has-errors="@(Model.HasFormErrors ? "true" : "false")">
+        <div class="contact-form-card reveal" data-has-errors="@(Model.HasFormErrors ? "true" : "false")">
             @if (!string.IsNullOrWhiteSpace(Model.RateLimitMessage))
             {
                 <div class="alert alert-warning" role="alert">
