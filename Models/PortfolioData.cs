@@ -81,7 +81,7 @@ public static class PortfolioContent
         GitHubUrl: "https://github.com/enzo-allebrand",
         LinkedInUrl: "https://www.linkedin.com/in/enzo-allebrand/",
         InstagramUrl: "https://www.instagram.com/enzo_alle/",
-        PhotoPath: "/images/enzo-bege.jpg",
+        PhotoPath: "/images/enzo-perfil.jpg",
         PhotoAlt: "Foto de Enzo Allebrand",
         BioParagraphs:
         [

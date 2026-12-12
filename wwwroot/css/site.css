@@ -531,7 +531,7 @@ h1, h2, h3, p, ul, ol, dl, dd, figure {
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    object-position: 54% 30%;
+    object-position: center 75%;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-shot);
 }
@@ -1268,7 +1268,7 @@ a.shot:hover {
     .hero-portrait img {
         aspect-ratio: 1 / 1;
         border-radius: var(--radius-md);
-        object-position: 54% 28%;
+        object-position: center 52%;
     }
 
     .hero-facts {
