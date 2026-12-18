@@ -147,19 +147,19 @@ public static class PortfolioContent
             ),
             new(
                 Kind: "Acadêmico · SETREM",
-                Title: "Verba",
-                Description: "Controle financeiro pessoal com contas, categorias, lançamentos e transferências. Os lançamentos passam por uma fila no Kafka, e o painel mostra o saldo de cada conta.",
+                Title: "Norte",
+                Description: "App de finanças pessoais com contas, categorias, extrato e transferências. Os lançamentos passam por uma fila no Kafka, e a tela inicial mostra o saldo total, o saldo de cada conta e as últimas movimentações.",
                 Highlights:
                 [
                     "Lançamentos e transferências publicados no Apache Kafka (202 Accepted) e processados por um consumidor dedicado",
-                    "Backend Maven multi-módulo (domain, application, infra, web) com JPA/Panache e JWT em cookie HttpOnly",
-                    "SPA em Angular 22 com saldo por conta, filtros combinados e tema escuro"
+                    "Backend Maven multi-módulo (domain, implementation, application, infra, web) com JPA/Panache e JWT em cookie HttpOnly",
+                    "SPA em Angular 22 com navegação superior no desktop, barra inferior no celular, extrato com busca e filtros e opção de ocultar valores"
                 ],
                 Stack: ["Java 17", "Quarkus", "Apache Kafka", "Angular 22", "PostgreSQL", "Docker"],
                 LiveUrl: "https://financeiro.enzoallebrand.dev.br/",
                 DisplayUrl: "financeiro.enzoallebrand.dev.br",
-                ImagePath: "/images/projects/verba-painel.webp",
-                ImageAlt: "Painel do Verba com saldo consolidado, receitas, despesas e saldo de três contas"
+                ImagePath: "/images/projects/norte-painel.webp",
+                ImageAlt: "Tela inicial do Norte com saldo total, entradas e saídas, saldo de três contas e últimas movimentações"
             )
         ],
         SkillGroups:
@@ -187,7 +187,7 @@ public static class PortfolioContent
                 "fev/2025 – previsão 2030",
                 "Bacharelado em Engenharia de Computação",
                 "SETREM · Três de Maio, RS",
-                "Curso em paralelo ao trabalho na Abase. Os projetos Observatório CREPOP e Verba saíram das disciplinas."
+                "Curso em paralelo ao trabalho na Abase. Os projetos Observatório CREPOP e Norte saíram das disciplinas."
             ),
             new(
                 "Concluído",
