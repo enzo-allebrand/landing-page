@@ -5,11 +5,10 @@
         : $"{profile.Name} · {profile.Role}";
     var navItems = new (string Id, string Label)[]
     {
-        ("sobre", "Sobre"),
-        ("experiencia", "Experiência"),
         ("projetos", "Projetos"),
+        ("experiencia", "Experiência"),
         ("stack", "Stack"),
-        ("formacao", "Formação"),
+        ("sobre", "Sobre"),
         ("contato", "Contato")
     };
 }
@@ -19,7 +18,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@pageTitle</title>
-    <meta name="description" content="@profile.Name, @profile.Role na @profile.Company (@profile.Location). Sistemas para gestão pública com C#, ASP.NET Core, Ext JS e SQL, além de projetos pessoais e acadêmicos em .NET, Java e Angular." />
+    <meta name="description" content="@profile.Name, @profile.Role na @profile.Company (@profile.Location). Sistemas para gestão pública com C#, ASP.NET Core, Ext JS e SQL, além de projetos pessoais e acadêmicos em .NET 10, PostgreSQL e Docker." />
     <meta property="og:title" content="@pageTitle" />
     <meta property="og:description" content="@profile.Subheadline" />
     <meta property="og:type" content="website" />
@@ -48,57 +47,55 @@
     </script>
 </head>
 <body>
-    <header class="site-header">
-        <div class="container header-inner">
-            <div class="header-left">
-                <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                        <path d="M4 7h16M4 12h16M4 17h16"></path>
-                    </svg>
-                </button>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+    <div class="scroll-line" aria-hidden="true"><span id="scroll-progress"></span></div>
 
-                <a class="brand" href="#topo" aria-label="Início, @profile.Name">
-                    <span class="brand-mark" aria-hidden="true"><span>E</span><span>A</span></span>
-                    <span>@profile.Name</span>
-                </a>
-            </div>
+    <div class="header-wrap">
+        <div class="container">
+            <header class="site-header">
+                <div class="header-left">
+                    <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                            <path d="M4 7h16M4 12h16M4 17h16"></path>
+                        </svg>
+                    </button>
 
-            <nav class="desktop-nav" aria-label="Navegação principal">
-                @foreach (var item in navItems)
-                {
-                    <a href="#@item.Id">@item.Label</a>
-                }
-            </nav>
+                    <a class="brand" href="#topo" aria-label="Início, @profile.Name">
+                        <span class="brand-mark" aria-hidden="true"><span>E</span><span>A</span></span>
+                        <span>@profile.Name</span>
+                    </a>
+                </div>
 
-            <div class="header-actions">
-                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
-                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-                    </svg>
-                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-                    </svg>
-                </button>
-            </div>
+                <nav class="desktop-nav" id="desktop-nav" aria-label="Navegação principal">
+                    <span class="nav-pill-indicator" id="nav-pill" aria-hidden="true"></span>
+                    @foreach (var item in navItems)
+                    {
+                        <a href="#@item.Id">@item.Label</a>
+                    }
+                </nav>
+
+                <div class="header-actions">
+                    <button type="button" class="icon-btn" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+                        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                        </svg>
+                        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                        </svg>
+                    </button>
+                    <a class="btn btn-primary header-cta" href="#contato">Falar comigo</a>
+                </div>
+            </header>
         </div>
-        <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
-    </header>
-
-    <nav class="section-rail" aria-label="Seções da página">
-        <a href="#topo"><span class="rail-label">Início</span></a>
-        @foreach (var item in navItems)
-        {
-            <a href="#@item.Id"><span class="rail-label">@item.Label</span></a>
-        }
-    </nav>
+    </div>
 
     <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
 
-    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu" aria-hidden="true">
+    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu" inert>
         <div class="drawer-header">
             <span class="drawer-title">@profile.Name</span>
-            <button type="button" class="icon-btn drawer-close" id="drawer-close" aria-label="Fechar menu">
+            <button type="button" class="icon-btn" id="drawer-close" aria-label="Fechar menu">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
                     <path d="M18 6 6 18M6 6l12 12"></path>
                 </svg>
@@ -107,10 +104,11 @@
 
         <nav class="drawer-nav" aria-label="Navegação mobile">
             <a href="#topo">Início</a>
-            @foreach (var item in navItems)
-            {
-                <a href="#@item.Id">@item.Label</a>
-            }
+            <a href="#projetos">Projetos</a>
+            <a href="#experiencia">Experiência</a>
+            <a href="#stack">Stack</a>
+            <a href="#sobre">Sobre e formação</a>
+            <a href="#contato">Contato</a>
         </nav>
 
         <div class="drawer-footer">
@@ -120,13 +118,13 @@
         </div>
     </aside>
 
-    <main>
+    <main id="conteudo">
         @RenderBody()
     </main>
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <div class="footer-meta">
+            <div>
                 <p class="footer-name">@profile.Name</p>
                 <p class="footer-note">&copy; @DateTime.Now.Year · Feito com C# e ASP.NET Core Razor Pages</p>
             </div>
@@ -138,6 +136,13 @@
             </div>
         </div>
     </footer>
+
+    <div class="mobile-cta" id="mobile-cta" aria-label="Ações rápidas">
+        <button type="button" class="btn btn-ghost copy-btn" data-copy="@profile.Email" data-label="Copiar e-mail">Copiar e-mail</button>
+        <a class="btn btn-primary" href="#contato">Falar comigo</a>
+    </div>
+
+    <div class="sr-only" id="live-status" aria-live="polite"></div>
 
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)

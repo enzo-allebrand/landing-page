@@ -37,7 +37,15 @@ public sealed record FocusArea(
     string Description
 );
 
+public sealed record ProjectShot(
+    string Path,
+    string Label,
+    string Alt,
+    bool IsPortrait = false
+);
+
 public sealed record ProjectItem(
+    string Slug,
     string Kind,
     string Title,
     string Description,
@@ -46,7 +54,8 @@ public sealed record ProjectItem(
     string LiveUrl,
     string DisplayUrl,
     string ImagePath,
-    string ImageAlt
+    string ImageAlt,
+    IReadOnlyList<ProjectShot> Shots
 );
 
 public sealed record SkillGroup(
@@ -76,7 +85,7 @@ public static class PortfolioContent
         Department: "Folha de Pagamento (RH)",
         Location: "Três de Maio, RS",
         Headline: "Desenvolvo sistemas web para gestão pública.",
-        Subheadline: "Trabalho na Abase Sistemas, no time de Folha de Pagamento, com C#, ASP.NET Core, Ext JS e SQL. Fora do expediente, construo projetos pessoais e da faculdade para estudar arquitetura e banco de dados.",
+        Subheadline: "Trabalho na Abase Sistemas, no time de Folha de Pagamento, com C#, ASP.NET Core, Ext JS e SQL. Fora do expediente, construo projetos pessoais e da faculdade para estudar arquitetura, segurança e banco de dados.",
         Email: "enzoedu445@gmail.com",
         GitHubUrl: "https://github.com/enzo-allebrand",
         LinkedInUrl: "https://www.linkedin.com/in/enzo-allebrand/",
@@ -87,7 +96,7 @@ public static class PortfolioContent
         [
             $"Tenho {AgeYears} anos, sou técnico em Mecatrônica pelo IFFar (Campus Santa Rosa) e curso Engenharia de Computação na SETREM, em Três de Maio.",
             "Trabalho com sistemas usados por prefeituras e servidores públicos, em que uma regra de negócio errada aparece direto no contracheque de alguém. Por isso gosto de código previsível, testado e fácil de manter.",
-            "Nos projetos pessoais e da faculdade, vou além do que uso no dia a dia: busca textual no PostgreSQL, controle de concorrência, mensageria com Kafka e deploy com Docker no meu próprio servidor."
+            "Nos projetos pessoais e da faculdade, vou além do que uso no dia a dia: busca textual no PostgreSQL, controle de concorrência, workers recorrentes, Row Level Security e deploy com Docker no meu próprio servidor."
         ],
         Work: new(
             Since: "desde agosto de 2025",
@@ -114,65 +123,87 @@ public static class PortfolioContent
         Projects:
         [
             new(
+                Slug: "norte",
+                Kind: "Projeto pessoal · base SETREM",
+                Title: "Norte",
+                Description: "App de finanças pessoais reescrito em .NET 10 a partir do trabalho da faculdade. Reúne contas, categorias, extrato com filtros, transferências, lançamentos fixos automáticos e relatório com exportação para PDF e CSV.",
+                Highlights:
+                [
+                    "Lançamentos fixos com LancamentoFixoWorker (dia do mês, n-ésimo/último dia útil com feriados nacionais ou semanal) e índice único contra duplicidade",
+                    "Relatório do extrato com totais por categoria e mês a mês, impressão em PDF pelo navegador e exportação CSV",
+                    "API e Razor Pages separados em .NET 10 com EF Core, PostgreSQL, JWT com sessão deslizante, PBKDF2-SHA256, CSP, auditoria (LogOperacoes), LogErro com código e xUnit v3 + NSubstitute"
+                ],
+                Stack: [".NET 10", "ASP.NET Core", "Razor Pages", "EF Core", "PostgreSQL", "Docker"],
+                LiveUrl: "https://financeiro.enzoallebrand.dev.br/",
+                DisplayUrl: "financeiro.enzoallebrand.dev.br",
+                ImagePath: "/images/projects/norte-painel.webp",
+                ImageAlt: "Tela inicial do Norte em .NET 10 com saldo total, entradas e saídas, saldo de três contas e últimas movimentações",
+                Shots:
+                [
+                    new("/images/projects/norte-painel.webp", "Tela inicial", "Tela inicial do Norte com saldo total, entradas e saídas, saldo de três contas e últimas movimentações"),
+                    new("/images/projects/norte-painel-escuro.webp", "Tema escuro", "Tela inicial do Norte no tema escuro, com saldo total, contas e últimas movimentações"),
+                    new("/images/projects/norte-fixos.webp", "Lançamentos fixos", "Tela de lançamentos fixos do Norte com regras de dia útil, dia do mês e semanal, além da próxima data de lançamento"),
+                    new("/images/projects/norte-relatorio.webp", "Relatório", "Relatório do extrato do Norte com filtros por período, totais, barras por categoria e exportação em CSV e PDF"),
+                    new("/images/projects/norte-extrato.webp", "Extrato", "Extrato do Norte com busca, filtros, etiquetas de transferência e lançamento fixo e botão para relatório"),
+                    new("/images/projects/norte-mobile.webp", "No celular", "Tela inicial do Norte no celular, com saldo total, botões de novo lançamento e transferência, contas e barra de navegação inferior", IsPortrait: true)
+                ]
+            ),
+            new(
+                Slug: "crepop",
                 Kind: "Acadêmico · SETREM",
                 Title: "Observatório CREPOP",
                 Description: "Portal para consultar as Referências Técnicas em Psicologia do CREPOP/CFP. A busca mostra o trecho encontrado, a edição vigente e a página exata do documento original.",
                 Highlights:
                 [
-                    "Busca full-text no PostgreSQL (índices GIN, to_tsvector e ts_headline) com destaque do trecho",
-                    "Row Level Security, triggers de auditoria e versionamento de PDFs no banco",
-                    "Clean Architecture em .NET 10, testes com xUnit + NSubstitute, Docker e manifestos Kubernetes"
+                    "Busca full-text no PostgreSQL (índices GIN, to_tsvector e ts_headline com cronômetro em ms) e extração de texto de PDFs com PdfPig",
+                    "Row Level Security (app.current_user_id), triggers de auditoria, guardrails contra CPF e versionamento de PDFs no banco",
+                    "API e Web separados em .NET 10 com Dapper, JWT com sessão deslizante e políticas por perfil, LogErro com código, testes SqlInjectionGuard (xUnit + NSubstitute), Docker e Kubernetes"
                 ],
-                Stack: [".NET 10", "Razor Pages", "Dapper", "PostgreSQL", "PdfPig", "Docker"],
+                Stack: [".NET 10", "ASP.NET Core", "Razor Pages", "Dapper", "PostgreSQL", "PdfPig", "Docker"],
                 LiveUrl: "https://psico.enzoallebrand.dev.br/",
                 DisplayUrl: "psico.enzoallebrand.dev.br",
                 ImagePath: "/images/projects/crepop-busca.webp",
-                ImageAlt: "Tela de busca do Observatório CREPOP com o termo “sigilo profissional” destacado em dois documentos"
+                ImageAlt: "Tela de busca do Observatório CREPOP com o termo “sigilo profissional” destacado em dois documentos",
+                Shots:
+                [
+                    new("/images/projects/crepop-busca.webp", "Busca", "Tela de busca do Observatório CREPOP com o termo “sigilo profissional” destacado em dois documentos"),
+                    new("/images/projects/crepop-acesso.webp", "Tela de acesso", "Tela de acesso do Observatório CREPOP, com a apresentação do acervo à esquerda e o formulário de e-mail e senha à direita")
+                ]
             ),
             new(
+                Slug: "barbershop",
                 Kind: "Projeto pessoal",
                 Title: "BarberShop",
-                Description: "Sistema de agendamento para barbearias. O cliente escolhe serviço, profissional e horário sem precisar de cadastro, e o dono acompanha a agenda em um painel administrativo.",
+                Description: "Sistema de agendamento para barbearias com múltiplos profissionais. O cliente agenda sem cadastro ou cria perfil para gerenciar horários fixos e foto com recorte circular, enquanto o dono acompanha tudo no painel administrativo.",
                 Highlights:
                 [
-                    "Advisory locks do PostgreSQL (pg_advisory_xact_lock) impedem dois agendamentos no mesmo horário",
-                    "API REST com JWT, senhas em PBKDF2-HMAC-SHA256, rate limiting e worker semanal para horários fixos",
-                    "Painel com gráficos em ApexCharts; testes de regra de negócio e segurança com xUnit + NSubstitute"
+                    "Perfil de usuário com recorte circular de foto em Canvas (validação por magic-bytes), horários fixos recorrentes e AgendadorFixoWorker semanal",
+                    "Advisory locks do PostgreSQL (pg_advisory_xact_lock) impedem agendamentos duplicados no mesmo horário e profissional",
+                    "API e Web separados em .NET 10 com EF Core, JWT, PBKDF2-HMAC-SHA256, CSP, auditoria (LogOperacoes), LogErro com código e testes com xUnit + NSubstitute"
                 ],
-                Stack: [".NET 10", "ASP.NET Core", "EF Core", "PostgreSQL", "JWT", "Docker"],
+                Stack: [".NET 10", "ASP.NET Core", "Razor Pages", "EF Core", "PostgreSQL", "JWT", "Docker"],
                 LiveUrl: "https://barbershop.enzoallebrand.dev.br/",
                 DisplayUrl: "barbershop.enzoallebrand.dev.br",
                 ImagePath: "/images/projects/barbershop-agendamento.webp",
-                ImageAlt: "Tela de agendamento do BarberShop com serviço, profissional, calendário e horários disponíveis"
-            ),
-            new(
-                Kind: "Acadêmico · SETREM",
-                Title: "Verba",
-                Description: "Controle financeiro pessoal com contas, categorias, lançamentos e transferências. Os lançamentos passam por uma fila no Kafka, e o painel mostra o saldo de cada conta.",
-                Highlights:
+                ImageAlt: "Tela de agendamento do BarberShop com serviço, profissional, calendário e horários disponíveis",
+                Shots:
                 [
-                    "Lançamentos e transferências publicados no Apache Kafka (202 Accepted) e processados por um consumidor dedicado",
-                    "Backend Maven multi-módulo (domain, application, infra, web) com JPA/Panache e JWT em cookie HttpOnly",
-                    "SPA em Angular 22 com saldo por conta, filtros combinados e tema escuro"
-                ],
-                Stack: ["Java 17", "Quarkus", "Apache Kafka", "Angular 22", "PostgreSQL", "Docker"],
-                LiveUrl: "https://financeiro.enzoallebrand.dev.br/",
-                DisplayUrl: "financeiro.enzoallebrand.dev.br",
-                ImagePath: "/images/projects/verba-painel.webp",
-                ImageAlt: "Painel do Verba com saldo consolidado, receitas, despesas e saldo de três contas"
+                    new("/images/projects/barbershop-agendamento.webp", "Agendamento", "Tela de agendamento do BarberShop com serviço, profissional, calendário e horários disponíveis"),
+                    new("/images/projects/barbershop-inicio.webp", "Página inicial", "Página inicial do BarberShop no tema escuro, com o título “O corte certo. No seu tempo.” e o botão Agendar agora")
+                ]
             )
         ],
         SkillGroups:
         [
             new(
                 "No trabalho",
-                "O que uso todo dia na Abase.",
+                "O que uso todo dia na Abase Sistemas para desenvolver e manter rotinas de gestão pública.",
                 ["C#", ".NET", "ASP.NET Core", "Ext JS", "JavaScript", "SQL", "Sybase Anywhere 12"]
             ),
             new(
                 "Nos projetos",
                 "O que estudo e aplico fora do expediente.",
-                ["PostgreSQL", "Dapper", "EF Core", "Java", "Quarkus", "Angular", "Apache Kafka"]
+                ["PostgreSQL", "EF Core", "Dapper", "Razor Pages", "Java", "Quarkus", "Angular", "Apache Kafka"]
             ),
             new(
                 "Infra e testes",
@@ -187,7 +218,7 @@ public static class PortfolioContent
                 "fev/2025 – previsão 2030",
                 "Bacharelado em Engenharia de Computação",
                 "SETREM · Três de Maio, RS",
-                "Curso em paralelo ao trabalho na Abase. Os projetos Observatório CREPOP e Verba saíram das disciplinas."
+                "Curso em paralelo ao trabalho na Abase. O Observatório CREPOP e a primeira versão do Norte (em Java/Quarkus) saíram das disciplinas."
             ),
             new(
                 "Concluído",
