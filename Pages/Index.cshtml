@@ -1,300 +1,578 @@
 @page
+@using System.Text.Json
 @model IndexModel
 @{
     var p = Model.Profile;
+    var flagship = p.Projects[0];
+    var secondaryProjects = p.Projects.Skip(1).ToList();
+
+    var projectsJson = JsonSerializer.Serialize(
+        p.Projects.ToDictionary(
+            proj => proj.Slug,
+            proj => new
+            {
+                kind = proj.Kind,
+                title = proj.Title,
+                desc = proj.Description,
+                highlights = proj.Highlights,
+                stack = proj.Stack,
+                url = proj.LiveUrl,
+                domain = proj.DisplayUrl,
+                shots = proj.Shots.Select(s => new
+                {
+                    src = s.Path,
+                    label = s.Label,
+                    alt = s.Alt,
+                    portrait = s.IsPortrait
+                })
+            }),
+        new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
 }
 
-<section id="topo" class="hero snap-section" data-section="Início">
-    <div class="container hero-grid">
-        <div class="hero-content reveal">
-            <p class="hero-kicker">@p.Role · @p.Location</p>
-
-            <h1 class="hero-title">@p.Name</h1>
-
-            <p class="hero-lead">@p.Headline</p>
-            <p class="hero-sub">@p.Subheadline</p>
-
-            <div class="hero-actions">
-                <a class="btn btn-primary" href="#projetos">
-                    Ver projetos
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 5v14m-7-7 7 7 7-7"></path>
-                    </svg>
-                </a>
-
-                <a class="btn btn-ghost" href="@p.GitHubUrl" target="_blank" rel="noopener noreferrer">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
-                    </svg>
-                    GitHub
-                </a>
-
-                <a class="btn btn-ghost" href="@p.LinkedInUrl" target="_blank" rel="noopener noreferrer">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
-                    </svg>
-                    LinkedIn
-                </a>
-            </div>
-
-            <dl class="hero-facts">
-                <div>
-                    <dt>Trabalho</dt>
-                    <dd>@p.Company</dd>
-                </div>
-                <div>
-                    <dt>Graduação</dt>
-                    <dd>Eng. de Computação · SETREM</dd>
-                </div>
-                <div>
-                    <dt>Stack principal</dt>
-                    <dd>C# · .NET · Ext JS · SQL</dd>
-                </div>
-            </dl>
-        </div>
-
-        <figure class="hero-portrait reveal">
-            <img src="@p.PhotoPath" alt="@p.PhotoAlt" width="960" height="1280" loading="eager" decoding="async" />
-        </figure>
-    </div>
-</section>
-
-<section id="sobre" class="section snap-section" data-section="Sobre">
-    <div class="container split-layout reveal">
-        <header class="section-head">
-            <p class="section-kicker">Sobre</p>
-            <h2>Um pouco sobre mim</h2>
-        </header>
-
-        <div class="prose-stack">
-            @foreach (var paragraph in p.BioParagraphs)
-            {
-                <p>@paragraph</p>
-            }
-        </div>
-    </div>
-</section>
-
-<section id="experiencia" class="section section-alt snap-section" data-section="Experiência">
+<!-- HERO BENTO -->
+<section id="topo" class="hero">
     <div class="container">
-        <header class="section-head section-head-wide reveal">
-            <p class="section-kicker">Experiência</p>
-            <h2>@p.Company</h2>
-            <p class="section-lead">@p.Role · @p.Department · @p.Work.Since</p>
-        </header>
-
-        <div class="work-grid">
-            <figure class="shot work-shot reveal">
-                <img src="@p.Work.ImagePath" alt="@p.Work.ImageAlt" width="1440" height="808" loading="lazy" decoding="async" />
-                <figcaption>@p.Work.ImageCaption</figcaption>
-            </figure>
-
-            <div class="work-body reveal">
-                <p class="work-summary">@p.Work.Summary</p>
-
-                <dl class="focus-list">
-                    @foreach (var area in p.Work.FocusAreas)
-                    {
-                        <div>
-                            <dt>@area.Title</dt>
-                            <dd>@area.Description</dd>
+        <div class="hero-bento">
+            <div class="bento-card has-glow hero-main-card reveal">
+                <!-- Faixa de perfil compacta nativa no celular -->
+                <div class="mobile-profile-strip">
+                    <div class="mobile-profile-left">
+                        <img class="mobile-avatar" src="@p.PhotoPath" alt="@p.PhotoAlt" width="104" height="104" loading="eager" decoding="async" />
+                        <div class="mobile-profile-meta">
+                            <strong>@p.Name</strong>
+                            <span>@p.Role · @p.Location</span>
                         </div>
-                    }
-                </dl>
+                    </div>
+                    <div class="mobile-social-mini">
+                        <a href="@p.GitHubUrl" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                            </svg>
+                        </a>
+                        <a href="@p.LinkedInUrl" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="hero-eyebrow">
+                        <span>@p.Role</span>
+                        <span class="hero-eyebrow-sep" aria-hidden="true">/</span>
+                        <span>@p.Location</span>
+                    </p>
+                    <h1 class="hero-title">@p.Headline</h1>
+                    <p class="hero-sub">@p.Subheadline</p>
+                </div>
+
+                <div>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#projetos">
+                            Ver projetos
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 5v14m-7-7 7 7 7-7"></path>
+                            </svg>
+                        </a>
+                        <a class="btn btn-ghost" href="#contato">Entrar em contato</a>
+                        <button type="button" class="hero-copy-email copy-btn" data-copy="@p.Email" data-label="@p.Email">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>@p.Email</span>
+                        </button>
+                    </div>
+
+                    <dl class="hero-foot-strip">
+                        <div class="hero-fact">
+                            <dt>Atuação atual</dt>
+                            <dd>@p.Company · RH</dd>
+                        </div>
+                        <div class="hero-fact">
+                            <dt>Graduação</dt>
+                            <dd>Eng. de Computação · SETREM</dd>
+                        </div>
+                        <div class="hero-fact">
+                            <dt>Base técnica</dt>
+                            <dd>C# · .NET 10 · Ext JS · SQL</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="hero-side-col">
+                <figure class="bento-card has-glow portrait-card reveal">
+                    <img src="@p.PhotoPath" alt="@p.PhotoAlt" width="960" height="1280" loading="eager" decoding="async" />
+                    <figcaption class="portrait-scrim">
+                        <div>
+                            <div class="portrait-name">@p.Name</div>
+                            <div class="portrait-meta">Folha de Pagamento · @p.Work.Since</div>
+                        </div>
+                        <div class="portrait-links">
+                            <a class="portrait-link-btn" href="@p.GitHubUrl" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                                </svg>
+                            </a>
+                            <a class="portrait-link-btn" href="@p.LinkedInUrl" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </figcaption>
+                </figure>
+
+                <div class="side-facts-grid">
+                    <div class="bento-card has-glow mini-fact-card reveal">
+                        <span class="mini-fact-label">Projetos no ar</span>
+                        <span class="mini-fact-value">@p.Projects.Count sistemas publicados</span>
+                        <span class="mini-fact-note">Hospedados no meu servidor com Docker.</span>
+                    </div>
+                    <div class="bento-card has-glow mini-fact-card reveal">
+                        <span class="mini-fact-label">Formação técnica</span>
+                        <span class="mini-fact-value">Mecatrônica · IFFar</span>
+                        <span class="mini-fact-note">Automação, eletrônica e programação.</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<section id="projetos" class="section snap-section" data-section="Projetos">
+<!-- PROJETOS BENTO -->
+<section id="projetos" class="section">
     <div class="container">
-        <header class="section-head section-head-wide reveal">
-            <p class="section-kicker">Projetos</p>
-            <h2>Projetos pessoais e da faculdade</h2>
-            <p class="section-lead">Todos estão publicados no meu domínio e podem ser abertos no navegador.</p>
+        <header class="section-header reveal">
+            <div>
+                <p class="section-kicker">Projetos</p>
+                <h2 class="section-title">Sistemas publicados no meu domínio</h2>
+                <p class="section-lead">Explore as telas diretamente nos cards ou abra a galeria completa para ver os detalhes técnicos.</p>
+            </div>
         </header>
 
-        <div class="project-list">
-            @foreach (var project in p.Projects)
-            {
-                <article class="project">
-                    <a class="shot project-shot reveal" href="@project.LiveUrl" target="_blank" rel="noopener noreferrer" aria-label="Abrir @project.Title em nova aba">
-                        <img src="@project.ImagePath" alt="@project.ImageAlt" width="1280" height="800" loading="lazy" decoding="async" />
-                    </a>
+        <div class="projects-bento">
+            <!-- Flagship: Norte (.NET 10) -->
+            <article class="bento-card has-glow flagship-card reveal">
+                <div class="gallery-mat">
+                    <div class="browser-chrome">
+                        <div class="browser-bar">
+                            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <span class="browser-url">@flagship.DisplayUrl</span>
+                            <a class="browser-open" href="@flagship.LiveUrl" target="_blank" rel="noopener noreferrer">Abrir &nearr;</a>
+                        </div>
+                        <div class="stage-viewport" id="norte-stage">
+                            <div class="compare-layer is-active" data-view="compare">
+                                <img src="@flagship.Shots[0].Path" alt="@flagship.Shots[0].Alt" width="1280" height="800" loading="lazy" decoding="async" />
+                                <div class="compare-clip" id="norte-clip">
+                                    <img src="@flagship.Shots[1].Path" alt="@flagship.Shots[1].Alt" width="1280" height="800" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="compare-divider" id="norte-divider" aria-hidden="true">
+                                    <div class="compare-knob">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m8 7-5 5 5 5M16 7l5 5-5 5"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <span class="compare-badge compare-badge-left">Claro</span>
+                                <span class="compare-badge compare-badge-right">Escuro</span>
+                                <input class="compare-range" id="norte-range" type="range" min="8" max="92" value="50" aria-label="Comparar tema claro e tema escuro do Norte" />
+                            </div>
 
-                    <div class="project-body reveal">
-                        <p class="project-kind">@project.Kind</p>
-                        <h3>@project.Title</h3>
-                        <p class="project-desc">@project.Description</p>
+                            <img class="stage-img" data-view="fixos" src="@flagship.Shots[2].Path" alt="@flagship.Shots[2].Alt" width="1280" height="800" loading="lazy" decoding="async" />
+                            <img class="stage-img" data-view="relatorio" src="@flagship.Shots[3].Path" alt="@flagship.Shots[3].Alt" width="1280" height="800" loading="lazy" decoding="async" />
 
-                        <ul class="project-highlights">
-                            @foreach (var highlight in project.Highlights)
+                            <div class="stage-mobile-wrap" data-view="mobile">
+                                <div class="phone-bezel">
+                                    <img src="@flagship.Shots[5].Path" alt="@flagship.Shots[5].Alt" width="390" height="844" loading="lazy" decoding="async" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="shot-switcher">
+                        <div class="shot-pills" role="group" aria-label="Telas do @flagship.Title">
+                            <button type="button" class="shot-pill" data-norte-view="compare" aria-pressed="true">Claro / Escuro</button>
+                            <button type="button" class="shot-pill" data-norte-view="fixos" aria-pressed="false">Fixos</button>
+                            <button type="button" class="shot-pill" data-norte-view="relatorio" aria-pressed="false">Relatório</button>
+                            <button type="button" class="shot-pill" data-norte-view="mobile" aria-pressed="false">Celular</button>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-subtle open-modal-btn" data-project="@flagship.Slug">Galeria (@flagship.Shots.Count)</button>
+                    </div>
+                </div>
+
+                <div class="flagship-body">
+                    <div>
+                        <p class="project-kind">@flagship.Kind</p>
+                        <h3 class="project-title">@flagship.Title</h3>
+                        <p class="project-desc">@flagship.Description</p>
+                        <ul class="highlight-list">
+                            @foreach (var highlight in flagship.Highlights)
                             {
                                 <li>@highlight</li>
                             }
                         </ul>
+                    </div>
 
-                        <ul class="tag-list" aria-label="Tecnologias">
-                            @foreach (var tech in project.Stack)
+                    <div>
+                        <ul class="tag-list" aria-label="Tecnologias do @flagship.Title">
+                            @foreach (var tech in flagship.Stack)
                             {
-                                <li>@tech</li>
+                                <li class="tag">@tech</li>
                             }
                         </ul>
-
-                        <div class="project-links">
-                            <a class="btn btn-sm btn-primary" href="@project.LiveUrl" target="_blank" rel="noopener noreferrer">
-                                Abrir projeto
-                                <span aria-hidden="true">&nearr;</span>
-                            </a>
-                            <span class="project-domain">@project.DisplayUrl</span>
+                        <div class="project-actions">
+                            <a class="btn btn-sm btn-primary" href="@flagship.LiveUrl" target="_blank" rel="noopener noreferrer">Abrir projeto &nearr;</a>
+                            <button type="button" class="btn btn-sm btn-ghost open-modal-btn" data-project="@flagship.Slug">Ver detalhes</button>
                         </div>
                     </div>
+                </div>
+            </article>
+
+            <!-- Par assimétrico: Observatório CREPOP + BarberShop -->
+            <div class="projects-pair">
+                @foreach (var project in secondaryProjects)
+                {
+                    <article class="bento-card has-glow project-tile reveal">
+                        <div class="gallery-mat">
+                            <div class="browser-chrome">
+                                <div class="browser-bar">
+                                    <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                                    <span class="browser-url">@project.DisplayUrl</span>
+                                    <a class="browser-open" href="@project.LiveUrl" target="_blank" rel="noopener noreferrer">Abrir &nearr;</a>
+                                </div>
+                                <div class="stage-viewport" data-pair-stage="@project.Slug">
+                                    @for (var i = 0; i < project.Shots.Count; i++)
+                                    {
+                                        var shot = project.Shots[i];
+                                        <img class="stage-img @(i == 0 ? "is-active" : null)" data-shot="@i" src="@shot.Path" alt="@shot.Alt" width="1280" height="800" loading="lazy" decoding="async" />
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="shot-switcher">
+                                <div class="shot-pills" role="group" aria-label="Telas do @project.Title">
+                                    @for (var i = 0; i < project.Shots.Count; i++)
+                                    {
+                                        var shot = project.Shots[i];
+                                        <button type="button" class="shot-pill" data-pair-btn="@project.Slug" data-index="@i" aria-pressed="@(i == 0 ? "true" : "false")">@shot.Label</button>
+                                    }
+                                </div>
+                                <button type="button" class="btn btn-sm btn-subtle open-modal-btn" data-project="@project.Slug">Ampliar</button>
+                            </div>
+                        </div>
+
+                        <div class="project-tile-body">
+                            <div>
+                                <p class="project-kind">@project.Kind</p>
+                                <h3 class="project-title">@project.Title</h3>
+                                <p class="project-desc">@project.Description</p>
+                                <ul class="highlight-list">
+                                    @foreach (var highlight in project.Highlights)
+                                    {
+                                        <li>@highlight</li>
+                                    }
+                                </ul>
+                            </div>
+
+                            <div>
+                                <ul class="tag-list" aria-label="Tecnologias do @project.Title">
+                                    @foreach (var tech in project.Stack)
+                                    {
+                                        <li class="tag">@tech</li>
+                                    }
+                                </ul>
+                                <div class="project-actions">
+                                    <a class="btn btn-sm btn-primary" href="@project.LiveUrl" target="_blank" rel="noopener noreferrer">Abrir projeto &nearr;</a>
+                                    <button type="button" class="btn btn-sm btn-ghost open-modal-btn" data-project="@project.Slug">Ver detalhes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        </div>
+
+        <div class="bento-card has-glow cta-strip reveal">
+            <div class="cta-strip-copy">
+                <strong>Quer conversar sobre algum projeto ou oportunidade?</strong>
+                <span>Respondo por e-mail ou pelo formulário no fim da página.</span>
+            </div>
+            <a class="btn btn-primary btn-sm" href="#contato">Ir para contato</a>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia" class="section">
+    <div class="container">
+        <div class="work-panel reveal">
+            <div class="work-grid">
+                <div>
+                    <p class="work-kicker">Experiência</p>
+                    <h2 class="work-title">@p.Company</h2>
+                    <p class="work-meta">@p.Role · @p.Department · @p.Work.Since</p>
+                    <p class="work-summary">@p.Work.Summary</p>
+                    <dl class="work-focus-list">
+                        @foreach (var area in p.Work.FocusAreas)
+                        {
+                            <div class="work-focus-item">
+                                <dt>@area.Title</dt>
+                                <dd>@area.Description</dd>
+                            </div>
+                        }
+                    </dl>
+                </div>
+
+                <figure class="work-frame">
+                    <img src="@p.Work.ImagePath" alt="@p.Work.ImageAlt" width="1440" height="808" loading="lazy" decoding="async" />
+                    <figcaption>@p.Work.ImageCaption</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STACK BENTO DIRETA -->
+<section id="stack" class="section">
+    <div class="container">
+        <header class="section-header reveal">
+            <div>
+                <p class="section-kicker">Stack</p>
+                <h2 class="section-title">Tecnologias que uso</h2>
+                <p class="section-lead">Ferramentas do dia a dia na Abase e o que aplico nos projetos publicados.</p>
+            </div>
+        </header>
+
+        <div class="stack-bento">
+            @for (var i = 0; i < p.SkillGroups.Count; i++)
+            {
+                var group = p.SkillGroups[i];
+                var isWide = i == 0;
+                <article class="bento-card has-glow stack-bento-card @(isWide ? "is-wide" : null) reveal">
+                    <div class="stack-cat-head">
+                        <span class="stack-icon" aria-hidden="true">
+                            @if (i == 0)
+                            {
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                                    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                                </svg>
+                            }
+                            else if (i == 1)
+                            {
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m18 16 4-4-4-4M6 8l-4 4 4 4m8.5-12-5 16"></path>
+                                </svg>
+                            }
+                            else
+                            {
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="8" rx="2"></rect>
+                                    <rect x="2" y="14" width="20" height="8" rx="2"></rect>
+                                    <path d="M6 6h.01M6 18h.01"></path>
+                                </svg>
+                            }
+                        </span>
+                        <div>
+                            <h3>@group.Category</h3>
+                            <p>@group.Summary</p>
+                        </div>
+                    </div>
+                    <ul class="tech-chips" aria-label="@group.Category">
+                        @foreach (var item in group.Items)
+                        {
+                            <li class="tech-chip">@item</li>
+                        }
+                    </ul>
                 </article>
             }
         </div>
     </div>
 </section>
 
-<section id="stack" class="section section-alt snap-section" data-section="Stack">
+<!-- SOBRE & FORMAÇÃO -->
+<section id="sobre" class="section">
     <div class="container">
-        <header class="section-head section-head-wide reveal">
-            <p class="section-kicker">Stack</p>
-            <h2>Tecnologias que uso</h2>
-        </header>
-
-        <div class="skill-grid">
-            @foreach (var group in p.SkillGroups)
-            {
-                <div class="skill-group reveal">
-                    <h3>@group.Category</h3>
-                    <p>@group.Summary</p>
-                    <ul class="tag-list">
-                        @foreach (var item in group.Items)
-                        {
-                            <li>@item</li>
-                        }
-                    </ul>
+        <div class="about-edu-grid">
+            <article class="bento-card has-glow about-card reveal">
+                <p class="section-kicker">Sobre</p>
+                <h2 class="section-title section-title-sm">Um pouco sobre mim</h2>
+                <div class="prose-stack">
+                    @foreach (var paragraph in p.BioParagraphs)
+                    {
+                        <p>@paragraph</p>
+                    }
                 </div>
-            }
+            </article>
+
+            <article class="bento-card has-glow edu-card reveal" id="formacao">
+                <p class="section-kicker">Formação</p>
+                <h2 class="section-title section-title-sm">Acadêmica e técnica</h2>
+                <ol class="edu-list">
+                    @for (var i = 0; i < p.Education.Count; i++)
+                    {
+                        var item = p.Education[i];
+                        var isDone = !item.Status.Contains("andamento", StringComparison.OrdinalIgnoreCase);
+                        <li class="edu-item">
+                            <div class="edu-meta-row">
+                                <span class="status-pill @(isDone ? "is-done" : null)">@item.Status</span>
+                                <span class="edu-period">@item.Period</span>
+                            </div>
+                            <h3>@item.Course</h3>
+                            <p class="edu-inst">@item.Institution</p>
+                            <p class="edu-desc">@item.Description</p>
+                        </li>
+                    }
+                </ol>
+            </article>
         </div>
     </div>
 </section>
 
-<section id="formacao" class="section snap-section" data-section="Formação">
-    <div class="container split-layout reveal">
-        <header class="section-head">
-            <p class="section-kicker">Formação</p>
-            <h2>Formação acadêmica e técnica</h2>
-        </header>
-
-        <ol class="edu-list">
-            @foreach (var item in p.Education)
-            {
-                <li>
-                    <div class="edu-when">
-                        <span class="pill">@item.Status</span>
-                        <span class="edu-period">@item.Period</span>
-                    </div>
-                    <div>
-                        <h3>@item.Course</h3>
-                        <p class="edu-inst">@item.Institution</p>
-                        <p>@item.Description</p>
-                    </div>
-                </li>
-            }
-        </ol>
-    </div>
-</section>
-
-<section id="contato" class="section section-alt snap-section" data-section="Contato">
-    <div class="container contact-grid">
-        <div class="contact-info reveal">
-            <p class="section-kicker">Contato</p>
-            <h2>Entre em contato</h2>
-            <p class="contact-intro">
-                Para conversar sobre desenvolvimento, projetos ou oportunidades, use o formulário ou me mande um e-mail.
-            </p>
-
-            <div class="contact-links">
-                <div class="contact-row">
-                    <div>
-                        <span class="contact-row-label">E-mail</span>
-                        <a class="contact-row-value" href="mailto:@p.Email">@p.Email</a>
-                    </div>
-                    <button type="button" class="btn btn-sm btn-ghost copy-btn" data-copy="@p.Email">
-                        Copiar
-                    </button>
+<!-- CONTATO -->
+<section id="contato" class="section">
+    <div class="container">
+        <div class="contact-bento">
+            <div class="contact-concierge reveal">
+                <div>
+                    <p class="work-kicker">Contato</p>
+                    <h2>Entre em contato</h2>
+                    <p>Para conversar sobre desenvolvimento, projetos ou oportunidades, use o formulário ou me mande um e-mail.</p>
                 </div>
 
-                <a class="contact-row contact-row-link" href="@p.GitHubUrl" target="_blank" rel="noopener noreferrer">
-                    <div>
-                        <span class="contact-row-label">GitHub</span>
-                        <span class="contact-row-value">github.com/enzo-allebrand</span>
+                <div class="concierge-links">
+                    <div class="concierge-row">
+                        <div>
+                            <span class="concierge-label">E-mail</span>
+                            <a class="concierge-val" href="mailto:@p.Email">@p.Email</a>
+                        </div>
+                        <button type="button" class="concierge-copy copy-btn" data-copy="@p.Email" data-label="Copiar">Copiar</button>
                     </div>
-                    <span class="row-arrow" aria-hidden="true">&nearr;</span>
-                </a>
+                    <a class="concierge-row" href="@p.GitHubUrl" target="_blank" rel="noopener noreferrer">
+                        <div>
+                            <span class="concierge-label">GitHub</span>
+                            <span class="concierge-val">github.com/enzo-allebrand</span>
+                        </div>
+                        <span aria-hidden="true">&nearr;</span>
+                    </a>
+                    <a class="concierge-row" href="@p.LinkedInUrl" target="_blank" rel="noopener noreferrer">
+                        <div>
+                            <span class="concierge-label">LinkedIn</span>
+                            <span class="concierge-val">linkedin.com/in/enzo-allebrand</span>
+                        </div>
+                        <span aria-hidden="true">&nearr;</span>
+                    </a>
+                    <a class="concierge-row" href="@p.InstagramUrl" target="_blank" rel="noopener noreferrer">
+                        <div>
+                            <span class="concierge-label">Instagram</span>
+                            <span class="concierge-val">instagram.com/enzo_alle</span>
+                        </div>
+                        <span aria-hidden="true">&nearr;</span>
+                    </a>
+                </div>
+            </div>
 
-                <a class="contact-row contact-row-link" href="@p.LinkedInUrl" target="_blank" rel="noopener noreferrer">
-                    <div>
-                        <span class="contact-row-label">LinkedIn</span>
-                        <span class="contact-row-value">linkedin.com/in/enzo-allebrand</span>
+            <div class="bento-card has-glow contact-form-card reveal" data-has-errors="@(Model.HasFormErrors ? "true" : "false")">
+                @if (!string.IsNullOrWhiteSpace(Model.RateLimitMessage))
+                {
+                    <div class="alert alert-warning" role="alert">
+                        @Model.RateLimitMessage
                     </div>
-                    <span class="row-arrow" aria-hidden="true">&nearr;</span>
-                </a>
+                }
+                else if (!string.IsNullOrWhiteSpace(Model.ContactFeedback))
+                {
+                    <div class="alert @(Model.ContactEmailSent ? "alert-success" : "alert-warning")" role="status">
+                        @Model.ContactFeedback
+                    </div>
+                }
 
-                <a class="contact-row contact-row-link" href="@p.InstagramUrl" target="_blank" rel="noopener noreferrer">
-                    <div>
-                        <span class="contact-row-label">Instagram</span>
-                        <span class="contact-row-value">instagram.com/enzo_alle</span>
+                <form method="post" novalidate class="contact-form">
+                    <div class="hp-field" aria-hidden="true">
+                        <label asp-for="Contact.Website">Website</label>
+                        <input asp-for="Contact.Website" type="text" tabindex="-1" autocomplete="off" />
                     </div>
-                    <span class="row-arrow" aria-hidden="true">&nearr;</span>
-                </a>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label asp-for="Contact.Name"></label>
+                            <input asp-for="Contact.Name" autocomplete="name" placeholder="Seu nome" />
+                            <span asp-validation-for="Contact.Name" class="field-error"></span>
+                        </div>
+
+                        <div class="field">
+                            <label asp-for="Contact.Email"></label>
+                            <input asp-for="Contact.Email" type="email" autocomplete="email" placeholder="voce@exemplo.com" />
+                            <span asp-validation-for="Contact.Email" class="field-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label asp-for="Contact.Message"></label>
+                        <textarea asp-for="Contact.Message" rows="4" placeholder="Escreva sua mensagem..."></textarea>
+                        <span asp-validation-for="Contact.Message" class="field-error"></span>
+                    </div>
+
+                    <div class="form-footer">
+                        <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+                        <a class="form-alt-link" href="mailto:@p.Email">ou abrir no app de e-mail</a>
+                    </div>
+                </form>
             </div>
         </div>
-
-        <div class="contact-form-card reveal" data-has-errors="@(Model.HasFormErrors ? "true" : "false")">
-            @if (!string.IsNullOrWhiteSpace(Model.RateLimitMessage))
-            {
-                <div class="alert alert-warning" role="alert">
-                    @Model.RateLimitMessage
-                </div>
-            }
-            else if (!string.IsNullOrWhiteSpace(Model.ContactFeedback))
-            {
-                <div class="alert @(Model.ContactEmailSent ? "alert-success" : "alert-warning")" role="status">
-                    @Model.ContactFeedback
-                </div>
-            }
-
-            <form method="post" novalidate class="contact-form">
-                <div class="hp-field" aria-hidden="true">
-                    <label asp-for="Contact.Website">Website</label>
-                    <input asp-for="Contact.Website" type="text" tabindex="-1" autocomplete="off" />
-                </div>
-
-                <div class="field">
-                    <label asp-for="Contact.Name"></label>
-                    <input asp-for="Contact.Name" autocomplete="name" placeholder="Seu nome" />
-                    <span asp-validation-for="Contact.Name" class="field-error"></span>
-                </div>
-
-                <div class="field">
-                    <label asp-for="Contact.Email"></label>
-                    <input asp-for="Contact.Email" type="email" autocomplete="email" placeholder="voce@exemplo.com" />
-                    <span asp-validation-for="Contact.Email" class="field-error"></span>
-                </div>
-
-                <div class="field">
-                    <label asp-for="Contact.Message"></label>
-                    <textarea asp-for="Contact.Message" rows="4" placeholder="Escreva sua mensagem..."></textarea>
-                    <span asp-validation-for="Contact.Message" class="field-error"></span>
-                </div>
-
-                <div class="form-footer">
-                    <button type="submit" class="btn btn-primary">Enviar mensagem</button>
-                    <a class="form-alt-link" href="mailto:@p.Email">ou abrir no app de e-mail</a>
-                </div>
-            </form>
-        </div>
     </div>
 </section>
+
+<!-- MODAL DE DETALHES / GALERIA -->
+<dialog class="project-dialog" id="project-dialog" aria-labelledby="pd-title">
+    <div class="dialog-head">
+        <div class="dialog-title-wrap">
+            <small id="pd-kind"></small>
+            <h3 id="pd-title"></h3>
+        </div>
+        <button type="button" class="icon-btn" id="pd-close" aria-label="Fechar janela">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
+    <div class="dialog-body">
+        <div class="dialog-stage" id="pd-stage">
+            <img id="pd-img" src="" alt="" />
+            <button type="button" class="dialog-nav-btn prev" id="pd-prev" aria-label="Tela anterior">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6"></path>
+                </svg>
+            </button>
+            <button type="button" class="dialog-nav-btn next" id="pd-next" aria-label="Próxima tela">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="dialog-caption-bar">
+            <div><strong id="pd-caption"></strong> · <span id="pd-count"></span></div>
+            <div class="dialog-thumbs" id="pd-thumbs"></div>
+        </div>
+        <div class="dialog-info-grid">
+            <div>
+                <p id="pd-desc" class="dialog-desc"></p>
+                <ul class="highlight-list" id="pd-highlights"></ul>
+            </div>
+            <div class="dialog-meta-col">
+                <div>
+                    <p class="dialog-meta-label">Tecnologias</p>
+                    <ul class="tag-list" id="pd-stack"></ul>
+                </div>
+                <div class="dialog-link-row">
+                    <span id="pd-domain" class="dialog-domain"></span>
+                    <a id="pd-link" class="btn btn-sm btn-primary" href="#" target="_blank" rel="noopener noreferrer">Abrir projeto &nearr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</dialog>
+
+<script id="portfolio-projects-data" type="application/json">@Html.Raw(projectsJson)</script>
