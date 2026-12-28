@@ -726,7 +726,7 @@ dialog.project-dialog::backdrop { background: var(--backdrop-bg); backdrop-filte
 .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
 .dialog-title-wrap small { display: block; font-size: 0.76rem; font-weight: 600; color: var(--accent-text); }
 .dialog-title-wrap h3 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.02em; }
-.dialog-body { overflow-y: auto; max-height: calc(100dvh - 102px); padding: 18px; display: grid; gap: 18px; }
+.dialog-body { overflow-y: auto; max-height: calc(100dvh - 102px); padding: 18px; display: grid; grid-auto-rows: max-content; gap: 18px; }
 .dialog-stage {
   position: relative; border-radius: var(--radius-md); border: 1px solid var(--border);
   background: var(--surface-subtle); overflow: hidden; aspect-ratio: 16 / 10;

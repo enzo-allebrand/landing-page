@@ -4,6 +4,11 @@
 @{
     var p = Model.Profile;
     var flagship = p.Projects[0];
+    var flagshipMobile = flagship.Shots.First(s => s.IsPortrait);
+    // Telas do destaque que têm botão próprio no card; as demais ficam na galeria.
+    var flagshipViews = new[] { "agenda", "graficos", "fatura" }
+        .Select(view => (View: view, Shot: flagship.Shots.First(s => s.Path.EndsWith($"norte-{view}.webp"))))
+        .ToList();
     var secondaryProjects = p.Projects.Skip(1).ToList();
 
     var projectsJson = JsonSerializer.Serialize(
@@ -181,12 +186,14 @@
                                 <input class="compare-range" id="norte-range" type="range" min="8" max="92" value="50" aria-label="Comparar tema claro e tema escuro do Norte" />
                             </div>
 
-                            <img class="stage-img" data-view="fixos" src="@flagship.Shots[2].Path" alt="@flagship.Shots[2].Alt" width="1280" height="800" loading="lazy" decoding="async" />
-                            <img class="stage-img" data-view="relatorio" src="@flagship.Shots[3].Path" alt="@flagship.Shots[3].Alt" width="1280" height="800" loading="lazy" decoding="async" />
+                            @foreach (var (view, shot) in flagshipViews)
+                            {
+                                <img class="stage-img" data-view="@view" src="@shot.Path" alt="@shot.Alt" width="1280" height="800" loading="lazy" decoding="async" />
+                            }
 
                             <div class="stage-mobile-wrap" data-view="mobile">
                                 <div class="phone-bezel">
-                                    <img src="@flagship.Shots[5].Path" alt="@flagship.Shots[5].Alt" width="390" height="844" loading="lazy" decoding="async" />
+                                    <img src="@flagshipMobile.Path" alt="@flagshipMobile.Alt" width="390" height="844" loading="lazy" decoding="async" />
                                 </div>
                             </div>
                         </div>
@@ -195,8 +202,10 @@
                     <div class="shot-switcher">
                         <div class="shot-pills" role="group" aria-label="Telas do @flagship.Title">
                             <button type="button" class="shot-pill" data-norte-view="compare" aria-pressed="true">Claro / Escuro</button>
-                            <button type="button" class="shot-pill" data-norte-view="fixos" aria-pressed="false">Fixos</button>
-                            <button type="button" class="shot-pill" data-norte-view="relatorio" aria-pressed="false">Relatório</button>
+                            @foreach (var (view, shot) in flagshipViews)
+                            {
+                                <button type="button" class="shot-pill" data-norte-view="@view" aria-pressed="false">@shot.Label</button>
+                            }
                             <button type="button" class="shot-pill" data-norte-view="mobile" aria-pressed="false">Celular</button>
                         </div>
                         <button type="button" class="btn btn-sm btn-subtle open-modal-btn" data-project="@flagship.Slug">Galeria (@flagship.Shots.Count)</button>
