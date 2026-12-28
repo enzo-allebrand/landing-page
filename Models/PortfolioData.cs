@@ -126,26 +126,31 @@ public static class PortfolioContent
                 Slug: "norte",
                 Kind: "Projeto pessoal · base SETREM",
                 Title: "Norte",
-                Description: "App de finanças pessoais reescrito em .NET 10 a partir do trabalho da faculdade. Reúne contas, categorias, extrato com filtros, transferências, lançamentos fixos automáticos e relatório com exportação para PDF e CSV.",
+                Description: "App de finanças pessoais reescrito em .NET 10 a partir do trabalho da faculdade. Reúne contas, cartão de crédito com fatura e parcelas, contas a pagar, limites por categoria, importação do extrato do banco e uma agenda de gastos com lembrete diário no celular.",
                 Highlights:
                 [
-                    "Lançamentos fixos com LancamentoFixoWorker (dia do mês, n-ésimo/último dia útil com feriados nacionais ou semanal) e índice único contra duplicidade",
-                    "Relatório do extrato com totais por categoria e mês a mês, impressão em PDF pelo navegador e exportação CSV",
-                    "API e Razor Pages separados em .NET 10 com EF Core, PostgreSQL, JWT com sessão deslizante, PBKDF2-SHA256, CSP, auditoria (LogOperacoes), LogErro com código e xUnit v3 + NSubstitute"
+                    "Agenda com lembrete diário por Web Push (VAPID) em site instalável no Android e no iPhone, e importação de extrato OFX/CSV com conferência, sugestão de categoria e aviso de repetidos",
+                    "Fatura do cartão com parcelas, contas a pagar, lançamentos fixos por dia útil com feriados nacionais (LancamentoFixoWorker) e painel com o gasto estimado do mês",
+                    "API e Razor Pages separados em .NET 10 com EF Core, código por e-mail no cadastro e na recuperação de senha, JWT com sessão deslizante, advisory locks do PostgreSQL contra duplicidade e xUnit v3 + NSubstitute"
                 ],
-                Stack: [".NET 10", "ASP.NET Core", "Razor Pages", "EF Core", "PostgreSQL", "Docker"],
+                Stack: [".NET 10", "ASP.NET Core", "Razor Pages", "EF Core", "PostgreSQL", "Web Push", "Docker"],
                 LiveUrl: "https://financeiro.enzoallebrand.dev.br/",
                 DisplayUrl: "financeiro.enzoallebrand.dev.br",
                 ImagePath: "/images/projects/norte-painel.webp",
-                ImageAlt: "Tela inicial do Norte em .NET 10 com saldo total, entradas e saídas, saldo de três contas e últimas movimentações",
+                ImageAlt: "Tela inicial do Norte com saldo total, contas que precisam de atenção e saldo das contas e do cartão",
                 Shots:
                 [
-                    new("/images/projects/norte-painel.webp", "Tela inicial", "Tela inicial do Norte com saldo total, entradas e saídas, saldo de três contas e últimas movimentações"),
-                    new("/images/projects/norte-painel-escuro.webp", "Tema escuro", "Tela inicial do Norte no tema escuro, com saldo total, contas e últimas movimentações"),
+                    new("/images/projects/norte-painel.webp", "Tela inicial", "Tela inicial do Norte com saldo total, contas que precisam de atenção e saldo das contas e do cartão"),
+                    new("/images/projects/norte-painel-escuro.webp", "Tema escuro", "Tela inicial do Norte no tema escuro, com saldo total, contas que precisam de atenção e saldo das contas"),
+                    new("/images/projects/norte-agenda.webp", "Agenda", "Agenda do Norte com o calendário de dezembro, o gasto de cada dia, os totais do mês e os lançamentos do dia selecionado"),
+                    new("/images/projects/norte-graficos.webp", "Painel", "Painel do Norte com o gasto acumulado no mês comparado ao anterior, limites por categoria e gasto estimado"),
+                    new("/images/projects/norte-fatura.webp", "Fatura do cartão", "Fatura do cartão de crédito no Norte com total, fechamento, vencimento, limite disponível e compras parceladas"),
+                    new("/images/projects/norte-contas-a-pagar.webp", "Contas a pagar", "Contas a pagar no Norte com vencimento, etiqueta das mensais e botão para pagar cada uma"),
+                    new("/images/projects/norte-importacao.webp", "Importação", "Importação de extrato no Norte com as movimentações do arquivo, a categoria sugerida e a seleção do que gravar"),
                     new("/images/projects/norte-fixos.webp", "Lançamentos fixos", "Tela de lançamentos fixos do Norte com regras de dia útil, dia do mês e semanal, além da próxima data de lançamento"),
-                    new("/images/projects/norte-relatorio.webp", "Relatório", "Relatório do extrato do Norte com filtros por período, totais, barras por categoria e exportação em CSV e PDF"),
-                    new("/images/projects/norte-extrato.webp", "Extrato", "Extrato do Norte com busca, filtros, etiquetas de transferência e lançamento fixo e botão para relatório"),
-                    new("/images/projects/norte-mobile.webp", "No celular", "Tela inicial do Norte no celular, com saldo total, botões de novo lançamento e transferência, contas e barra de navegação inferior", IsPortrait: true)
+                    new("/images/projects/norte-relatorio.webp", "Relatório", "Relatório do extrato do Norte com filtros por período, totais por categoria e exportação em CSV e PDF"),
+                    new("/images/projects/norte-extrato.webp", "Extrato", "Extrato do Norte com busca, filtros, totais e etiquetas de parcela e de lançamento fixo"),
+                    new("/images/projects/norte-mobile.webp", "No celular", "Tela inicial do Norte no celular, com saldo total, contas que precisam de atenção e barra de navegação inferior", IsPortrait: true)
                 ]
             ),
             new(
