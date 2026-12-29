@@ -129,7 +129,7 @@ public static class PortfolioContent
                 Description: "App de finanças pessoais reescrito em .NET 10 a partir do trabalho da faculdade. Reúne contas, cartão de crédito com fatura e parcelas, contas a pagar, limites por categoria, importação do extrato do banco e uma agenda de gastos com lembrete diário no celular.",
                 Highlights:
                 [
-                    "Agenda com lembrete diário por Web Push (VAPID) em site instalável no Android e no iPhone, e importação de extrato OFX/CSV com conferência, sugestão de categoria e aviso de repetidos",
+                    "Agenda com lembrete diário por Web Push (VAPID) em site instalável no Android e no iPhone, e importação de extrato OFX/CSV com um leitor por banco (Strategy), conferência, sugestão de categoria e aviso de repetidos",
                     "Fatura do cartão com parcelas, contas a pagar, lançamentos fixos por dia útil com feriados nacionais (LancamentoFixoWorker) e painel com o gasto estimado do mês",
                     "API e Razor Pages separados em .NET 10 com EF Core, código por e-mail no cadastro e na recuperação de senha, JWT com sessão deslizante, advisory locks do PostgreSQL contra duplicidade e xUnit v3 + NSubstitute"
                 ],
@@ -146,11 +146,11 @@ public static class PortfolioContent
                     new("/images/projects/norte-graficos.webp", "Painel", "Painel do Norte com o gasto acumulado no mês comparado ao anterior, limites por categoria e gasto estimado"),
                     new("/images/projects/norte-fatura.webp", "Fatura do cartão", "Fatura do cartão de crédito no Norte com total, fechamento, vencimento, limite disponível e compras parceladas"),
                     new("/images/projects/norte-contas-a-pagar.webp", "Contas a pagar", "Contas a pagar no Norte com vencimento, etiqueta das mensais e botão para pagar cada uma"),
-                    new("/images/projects/norte-importacao.webp", "Importação", "Importação de extrato no Norte com as movimentações do arquivo, a categoria sugerida e a seleção do que gravar"),
+                    new("/images/projects/norte-importacao.webp", "Importação", "Importação de extrato no Norte com a escolha do banco, as movimentações do arquivo, a categoria sugerida e a seleção do que gravar"),
                     new("/images/projects/norte-fixos.webp", "Lançamentos fixos", "Tela de lançamentos fixos do Norte com regras de dia útil, dia do mês e semanal, além da próxima data de lançamento"),
                     new("/images/projects/norte-relatorio.webp", "Relatório", "Relatório do extrato do Norte com filtros por período, totais por categoria e exportação em CSV e PDF"),
                     new("/images/projects/norte-extrato.webp", "Extrato", "Extrato do Norte com busca, filtros, totais e etiquetas de parcela e de lançamento fixo"),
-                    new("/images/projects/norte-mobile.webp", "No celular", "Tela inicial do Norte no celular, com saldo total, contas que precisam de atenção e barra de navegação inferior", IsPortrait: true)
+                    new("/images/projects/norte-mobile.webp", "No celular", "Tela inicial do Norte no celular, com saldo total, contas que precisam de atenção, botão de novo lançamento e barra de navegação inferior", IsPortrait: true)
                 ]
             ),
             new(
